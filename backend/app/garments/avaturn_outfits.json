@@ -1,0 +1,57 @@
+{
+  "about": "Avaturn's own outfits, recognised in a user's exports of their avatar (see app/garments/wardrobe.py). A piece's pattern is its own texture's: anything but plain, knit, denim or textured is smoothed away when it is dyed to a plain photo (the joggers' quilted knees). An outfit is known by the number of points in its outfit mesh (avaturn_look) and its shoes by theirs (an Avaturn garment keeps its mesh on every body). Each piece listed is offered for try-ons when the user has given that export: it is worn as Avaturn made it on their body, dyed to the photo's colour. Pieces with no kind FitVerse recognises (jackets, a suit jacket, a kurta, a racing suit) are left out, and so is the churidar: the kurta's skirt is part of it. An outfit marked belt has a belt (Avaturn makes it part of the shirt): a top tucked into trousers that have none wears it. The files themselves are the user's and stay in their avatar's folder.",
+  "outfits": {
+    "2258": {"name": "Leather jacket, white tee and joggers", "pieces": {
+      "bottom": {"kind": "trousers", "formality": 0, "shape": "joggers with an elastic drawstring waist, gathered at the ankle", "name": "Black joggers",
+                 "colour": "black", "pattern": "quilted", "tags": ["sport", "joggers", "trousers", "full-length"]}}},
+    "4654": {"name": "Kurta, churidar and sandals", "pieces": {}},
+    "3410": {"name": "Black suit, white shirt and tie", "pieces": {
+      "bottom": {"kind": "trousers", "formality": 2, "shape": "straight formal suit trousers", "name": "Black suit trousers",
+                 "colour": "black", "pattern": "plain", "tags": ["smart", "trousers", "full-length"]}}},
+    "3888": {"name": "Denim jacket over a hoodie, black jeans", "pieces": {
+      "bottom": {"kind": "trousers", "formality": 0, "shape": "slim jeans", "name": "Black slim jeans",
+                 "colour": "black", "pattern": "denim", "tags": ["casual", "jeans", "full-length"]}}},
+    "3028": {"name": "Graphic tee over a long-sleeve, cargo trousers", "pieces": {
+      "top": {"kind": "t-shirt", "formality": 0, "shape": "a short-sleeved graphic t-shirt layered over a long-sleeved top", "name": "Blue graphic tee",
+              "colour": "blue", "pattern": "printed", "tags": ["casual", "t-shirt", "layered"]},
+      "bottom": {"kind": "trousers", "formality": 0, "shape": "loose cargo trousers with side pockets, three-quarter length to mid-calf", "name": "Khaki 3/4 cargo shorts",
+                 "colour": "khaki", "pattern": "plain", "tags": ["casual", "trousers", "three-quarter"]}}},
+    "2610": {"name": "White hoodie and blue jeans", "pieces": {
+      "top": {"kind": "sweater", "formality": 0, "shape": "a pullover hoodie with a hood and a front pocket", "name": "White hoodie",
+              "colour": "white", "pattern": "plain", "tags": ["casual", "athleisure", "hoodie", "long-sleeve"]},
+      "bottom": {"kind": "trousers", "formality": 0, "shape": "slim jeans", "name": "Blue slim jeans",
+                 "colour": "blue", "pattern": "denim", "tags": ["casual", "jeans", "full-length"]}}},
+    "1878": {"name": "Striped football kit", "pieces": {
+      "top": {"kind": "t-shirt", "formality": 0, "shape": "a striped short-sleeved football jersey", "name": "Striped football jersey",
+              "colour": "light blue", "pattern": "striped", "tags": ["sport", "t-shirt", "short-sleeve"]},
+      "bottom": {"kind": "shorts", "formality": 0, "shape": "sports shorts with knee-high socks", "name": "Black football shorts",
+                 "colour": "black", "pattern": "plain", "tags": ["sport", "shorts"]}}},
+    "2904": {"name": "Print sweatshirt, light jeans and a cap", "pieces": {
+      "top": {"kind": "sweater", "formality": 0, "shape": "a loose crew-neck sweatshirt", "name": "Purple print sweatshirt",
+              "colour": "purple", "pattern": "printed", "tags": ["casual", "sweatshirt", "long-sleeve"]},
+      "bottom": {"kind": "trousers", "formality": 0, "shape": "loose straight jeans", "name": "Light loose jeans",
+                 "colour": "light blue", "pattern": "denim", "tags": ["casual", "jeans", "full-length"]}}},
+    "1748": {"name": "Leather racing suit", "pieces": {}},
+    "4972": {"name": "White shirt and blue jeans", "belt": true, "pieces": {
+      "top": {"kind": "shirt", "formality": 2, "shape": "a long-sleeved button-up shirt with a collar and rolled sleeves", "name": "White button-up shirt",
+              "colour": "white", "pattern": "plain", "tags": ["smart", "shirt", "long-sleeve"]},
+      "bottom": {"kind": "trousers", "formality": 1, "shape": "straight jeans with a belt", "name": "Blue jeans with belt",
+                 "colour": "blue", "pattern": "denim", "tags": ["smart-casual", "jeans", "full-length"]}}}
+  },
+  "shoes": {
+    "1072": {"kind": "trainers", "formality": 0, "shape": "low white trainers", "name": "White trainers",
+             "colour": "white", "pattern": "plain", "tags": ["casual", "trainers"]},
+    "434": {"kind": "flats", "formality": 0, "shape": "flip-flop sandals", "name": "Black sandals",
+            "colour": "black", "pattern": "plain", "tags": ["casual", "sandals", "summer"]},
+    "4164": {"kind": "flats", "formality": 2, "shape": "polished leather dress shoes", "name": "Black dress shoes",
+             "colour": "black", "pattern": "plain", "tags": ["smart", "dress shoes"]},
+    "4998": {"kind": "trainers", "formality": 0, "shape": "low trainers with side stripes", "name": "Black striped trainers",
+             "colour": "black", "pattern": "plain", "tags": ["casual", "trainers"]},
+    "608": {"kind": "boots", "formality": 0, "shape": "lace-up ankle boots", "name": "Brown boots",
+            "colour": "brown", "pattern": "plain", "tags": ["casual", "boots"]},
+    "4528": {"kind": "flats", "formality": 0, "shape": "slide sandals worn with socks", "name": "Black slides",
+             "colour": "black", "pattern": "plain", "tags": ["casual", "sandals", "socks"]},
+    "2624": {"kind": "trainers", "formality": 0, "shape": "low running trainers", "name": "Navy running trainers",
+             "colour": "navy", "pattern": "plain", "tags": ["sport", "trainers", "running"]}
+  }
+}

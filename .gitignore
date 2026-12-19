@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets / local config
+.env
+backend/.env
+
+# Runtime data: user photos, avatars, DB, signing key. Never commit.
+data/
+
+# ML weights and test outputs
+ml/models/
+ml/vendor/
+ml/makehuman/
+ml/feasibility/out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

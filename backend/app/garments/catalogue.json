@@ -1,0 +1,728 @@
+{
+  "about": "FitVerse garment catalogue, seeded into the database at startup. Every item is a MakeHuman community asset released under CC0 (see docs/LICENSES.md). 'asset' is the folder name under MPFB's data/clothes (with ':top', only the upper piece of a two-piece outfit); 'kind' groups items for matching a photographed garment and 'shape' describes the cut without colour; 'body' is the base body it is rendered on; 'fits' lists the body types it is offered for; 'formality' is 0 casual, 1 smart-casual, 2 smart (the stylist matches it).",
+  "items": [
+    {
+      "id": "white-crew-tee",
+      "kind": "t-shirt",
+      "formality": 0,
+      "shape": "a short-sleeved crew-neck t-shirt",
+      "name": "White crew-neck tee",
+      "category": "tops",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "white",
+      "pattern": "plain",
+      "tags": [
+        "casual",
+        "t-shirt",
+        "short-sleeve"
+      ],
+      "asset": "joepal_crude_t-shirt_female",
+      "author": "Joel Palmius",
+      "pack": "shirts01"
+    },
+    {
+      "id": "white-tee-men",
+      "kind": "t-shirt",
+      "formality": 0,
+      "shape": "a short-sleeved crew-neck t-shirt",
+      "name": "White crew-neck tee",
+      "category": "tops",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "white",
+      "pattern": "printed",
+      "tags": [
+        "casual",
+        "t-shirt",
+        "short-sleeve"
+      ],
+      "asset": "male_casualsuit06:top",
+      "author": "Data Collection AB (MakeHuman)",
+      "pack": "makehuman_system_assets"
+    },
+    {
+      "id": "grey-henley-polo",
+      "kind": "polo",
+      "formality": 1,
+      "shape": "a short-sleeved polo shirt with a buttoned collar",
+      "name": "Grey henley polo",
+      "category": "tops",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "grey",
+      "pattern": "plain",
+      "tags": [
+        "casual",
+        "polo",
+        "short-sleeve"
+      ],
+      "asset": "namuhekam_male_polo_shirt",
+      "author": "namuhekam",
+      "pack": "shirts01"
+    },
+    {
+      "id": "striped-button-shirt",
+      "kind": "shirt",
+      "formality": 2,
+      "shape": "a long-sleeved button-up shirt with a collar and cuffs",
+      "name": "Striped button-up shirt",
+      "category": "tops",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "burgundy",
+      "pattern": "striped",
+      "tags": [
+        "smart",
+        "shirt",
+        "long-sleeve"
+      ],
+      "asset": "male_casualsuit03:top",
+      "author": "Data Collection AB (MakeHuman)",
+      "pack": "makehuman_system_assets"
+    },
+    {
+      "id": "striped-blouse",
+      "kind": "shirt",
+      "formality": 2,
+      "shape": "a fitted long-sleeved blouse with a collar",
+      "name": "Striped collared blouse",
+      "category": "tops",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "burgundy",
+      "pattern": "striped",
+      "tags": [
+        "smart",
+        "blouse",
+        "long-sleeve"
+      ],
+      "asset": "female_elegantsuit01:top",
+      "author": "Data Collection AB (MakeHuman)",
+      "pack": "makehuman_system_assets"
+    },
+    {
+      "id": "blue-long-sleeve-tee",
+      "kind": "long-sleeve tee",
+      "formality": 0,
+      "shape": "a long-sleeved crew-neck t-shirt",
+      "name": "Blue long-sleeve tee",
+      "category": "tops",
+      "fits": [
+        "male",
+        "female"
+      ],
+      "body": "male",
+      "colour": "blue",
+      "pattern": "printed",
+      "tags": [
+        "casual",
+        "t-shirt",
+        "long-sleeve"
+      ],
+      "asset": "male_casualsuit02:top",
+      "author": "Data Collection AB (MakeHuman)",
+      "pack": "makehuman_system_assets"
+    },
+    {
+      "id": "red-rib-sweater",
+      "kind": "sweater",
+      "formality": 1,
+      "shape": "a long-sleeved knitted sweater",
+      "name": "Red rib-knit sweater",
+      "category": "tops",
+      "fits": [
+        "male",
+        "female"
+      ],
+      "body": "male",
+      "colour": "red",
+      "pattern": "knit",
+      "tags": [
+        "casual",
+        "sweater",
+        "long-sleeve",
+        "warm"
+      ],
+      "asset": "toigo_fisherman_sweater",
+      "author": "MargaretToigo",
+      "pack": "shirts01"
+    },
+    {
+      "id": "giraffe-keyhole-tank",
+      "kind": "tank top",
+      "formality": 0,
+      "shape": "a sleeveless tank top",
+      "name": "Giraffe-print keyhole tank",
+      "category": "tops",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "yellow",
+      "pattern": "animal print",
+      "tags": [
+        "casual",
+        "tank",
+        "sleeveless",
+        "summer"
+      ],
+      "asset": "toigo_keyhole_tank_top",
+      "author": "MargaretToigo",
+      "pack": "shirts01"
+    },
+    {
+      "id": "pink-floral-cami",
+      "kind": "tank top",
+      "formality": 0,
+      "shape": "a camisole top with thin straps",
+      "name": "Pink floral camisole",
+      "category": "tops",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "pink",
+      "pattern": "floral",
+      "tags": [
+        "casual",
+        "camisole",
+        "sleeveless",
+        "summer"
+      ],
+      "asset": "toigo_camisole_top",
+      "author": "MargaretToigo",
+      "pack": "shirts01"
+    },
+    {
+      "id": "olive-cargo-pants",
+      "kind": "trousers",
+      "formality": 0,
+      "shape": "cargo trousers with side pockets",
+      "name": "Olive cargo pants",
+      "category": "bottoms",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "olive",
+      "pattern": "plain",
+      "tags": [
+        "casual",
+        "trousers",
+        "full-length"
+      ],
+      "asset": "cortu_cargo_pants",
+      "author": "Cortu",
+      "pack": "pants01"
+    },
+    {
+      "id": "grey-wool-trousers",
+      "kind": "trousers",
+      "formality": 2,
+      "shape": "straight formal trousers",
+      "name": "Grey wool trousers",
+      "category": "bottoms",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "grey",
+      "pattern": "plain",
+      "tags": [
+        "smart",
+        "trousers",
+        "full-length"
+      ],
+      "asset": "toigo_wool_pants",
+      "author": "MargaretToigo",
+      "pack": "pants01"
+    },
+    {
+      "id": "denim-shorts",
+      "kind": "shorts",
+      "formality": 0,
+      "shape": "short denim shorts",
+      "name": "Denim shorts",
+      "category": "bottoms",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "blue",
+      "pattern": "denim",
+      "tags": [
+        "casual",
+        "shorts",
+        "summer"
+      ],
+      "asset": "cortu_jeans_shorts",
+      "author": "Cortu",
+      "pack": "pants01"
+    },
+    {
+      "id": "floral-harem-pants",
+      "kind": "trousers",
+      "formality": 0,
+      "shape": "loose harem pants gathered at the ankles",
+      "name": "Floral harem pants",
+      "category": "bottoms",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "navy",
+      "pattern": "floral",
+      "tags": [
+        "casual",
+        "trousers",
+        "relaxed"
+      ],
+      "asset": "toigo_harem_pants",
+      "author": "MargaretToigo",
+      "pack": "pants01"
+    },
+    {
+      "id": "lace-hem-skirt",
+      "kind": "skirt",
+      "formality": 1,
+      "shape": "a short flared skirt with a lace hem",
+      "name": "Floral skirt with lace hem",
+      "category": "bottoms",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "purple",
+      "pattern": "floral",
+      "tags": [
+        "skirt",
+        "short"
+      ],
+      "asset": "toigo_skirt_with_lace_ruffle",
+      "author": "MargaretToigo",
+      "pack": "skirts01"
+    },
+    {
+      "id": "plaid-mini-skirt",
+      "kind": "skirt",
+      "formality": 0,
+      "shape": "a short mini skirt",
+      "name": "Red plaid mini skirt",
+      "category": "bottoms",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "red",
+      "pattern": "plaid",
+      "tags": [
+        "skirt",
+        "mini"
+      ],
+      "asset": "frankyaye_mini_skirt_01",
+      "author": "frankyaye",
+      "pack": "skirts01"
+    },
+    {
+      "id": "black-shift-dress",
+      "kind": "dress",
+      "formality": 2,
+      "shape": "a sleeveless straight knee-length shift dress",
+      "name": "Black shift dress",
+      "category": "dresses",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "black",
+      "pattern": "plain",
+      "tags": [
+        "dress",
+        "sleeveless",
+        "knee-length",
+        "smart"
+      ],
+      "asset": "toigo_shift_dress",
+      "author": "MargaretToigo",
+      "pack": "dress01"
+    },
+    {
+      "id": "red-halter-dress",
+      "kind": "dress",
+      "formality": 1,
+      "shape": "a knee-length halter-neck dress with a flared skirt",
+      "name": "Red halter dress",
+      "category": "dresses",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "red",
+      "pattern": "textured",
+      "tags": [
+        "dress",
+        "halter",
+        "knee-length",
+        "evening"
+      ],
+      "asset": "toigo_halter_dress_knee_length",
+      "author": "MargaretToigo",
+      "pack": "dress01"
+    },
+    {
+      "id": "lilac-cami-dress",
+      "kind": "dress",
+      "formality": 1,
+      "shape": "a sleeveless dress with a full flared skirt",
+      "name": "Lilac floral camisole dress",
+      "category": "dresses",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "lilac",
+      "pattern": "floral",
+      "tags": [
+        "dress",
+        "sleeveless",
+        "full skirt",
+        "summer"
+      ],
+      "asset": "toigo_camisole_dress_with_full_skirt",
+      "author": "MargaretToigo",
+      "pack": "dress01"
+    },
+    {
+      "id": "tiered-floral-dress",
+      "kind": "dress",
+      "formality": 1,
+      "shape": "a long tiered maxi dress",
+      "name": "Tiered floral maxi dress",
+      "category": "dresses",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "white",
+      "pattern": "floral",
+      "tags": [
+        "dress",
+        "halter",
+        "maxi",
+        "summer"
+      ],
+      "asset": "toigo_dress_with_tiered_skirt",
+      "author": "MargaretToigo",
+      "pack": "dress01"
+    },
+    {
+      "id": "brown-ankle-boots",
+      "kind": "boots",
+      "formality": 1,
+      "shape": "ankle boots",
+      "name": "Brown ankle boots",
+      "category": "shoes",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "brown",
+      "pattern": "plain",
+      "tags": [
+        "boots",
+        "ankle"
+      ],
+      "asset": "toigo_ankle_boots_male",
+      "author": "MargaretToigo",
+      "pack": "shoes01"
+    },
+    {
+      "id": "suede-cuff-boots",
+      "kind": "boots",
+      "formality": 1,
+      "shape": "tall calf-high boots",
+      "name": "Suede cuffed boots",
+      "category": "shoes",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "brown",
+      "pattern": "plain",
+      "tags": [
+        "boots",
+        "calf-high"
+      ],
+      "asset": "culturalibre_male_boots",
+      "author": "culturalibre",
+      "pack": "shoes01"
+    },
+    {
+      "id": "black-ballet-flats",
+      "kind": "flats",
+      "formality": 1,
+      "shape": "ballet flats",
+      "name": "Black ballet flats",
+      "category": "shoes",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "black",
+      "pattern": "plain",
+      "tags": [
+        "flats"
+      ],
+      "asset": "toigo_ballet_flats",
+      "author": "MargaretToigo",
+      "pack": "shoes01"
+    },
+    {
+      "id": "black-t-bar-shoes",
+      "kind": "flats",
+      "formality": 1,
+      "shape": "flat shoes with a t-bar strap",
+      "name": "Black T-bar shoes",
+      "category": "shoes",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "black",
+      "pattern": "plain",
+      "tags": [
+        "flats",
+        "strap"
+      ],
+      "asset": "cortu_t-bar",
+      "author": "Cortu",
+      "pack": "shoes01"
+    },
+    {
+      "id": "blue-trainers",
+      "kind": "trainers",
+      "formality": 0,
+      "shape": "sneakers",
+      "name": "Blue trainers",
+      "category": "shoes",
+      "fits": [
+        "male",
+        "female"
+      ],
+      "body": "male",
+      "colour": "blue",
+      "pattern": "plain",
+      "tags": [
+        "trainers",
+        "casual"
+      ],
+      "asset": "shoes06",
+      "author": "Data Collection AB (MakeHuman)",
+      "pack": "makehuman_system_assets"
+    },
+    {
+      "id": "khaki-cargo-shorts",
+      "kind": "shorts",
+      "formality": 0,
+      "shape": "knee-length cargo shorts with side pockets",
+      "name": "Khaki cargo shorts",
+      "category": "bottoms",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "khaki",
+      "pattern": "plain",
+      "tags": [
+        "casual",
+        "shorts",
+        "summer",
+        "knee-length"
+      ],
+      "asset": "cortu_cargo_pants@shorts",
+      "author": "Cortu",
+      "pack": "pants01"
+    },
+    {
+      "id": "grey-chino-shorts",
+      "kind": "shorts",
+      "formality": 0,
+      "shape": "tailored knee-length chino shorts",
+      "name": "Grey chino shorts",
+      "category": "bottoms",
+      "fits": [
+        "male"
+      ],
+      "body": "male",
+      "colour": "grey",
+      "pattern": "plain",
+      "tags": [
+        "casual",
+        "shorts",
+        "summer",
+        "knee-length"
+      ],
+      "asset": "toigo_wool_pants@shorts",
+      "author": "MargaretToigo",
+      "pack": "pants01"
+    },
+    {
+      "id": "long-full-skirt",
+      "kind": "skirt",
+      "formality": 1,
+      "shape": "a long full maxi skirt to the ankles",
+      "name": "Long full skirt",
+      "category": "bottoms",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "green",
+      "pattern": "floral",
+      "tags": [
+        "skirt",
+        "maxi",
+        "long"
+      ],
+      "asset": "toigo_long_full_skirt",
+      "author": "MargaretToigo",
+      "pack": "skirts01"
+    },
+    {
+      "id": "tiered-midi-skirt",
+      "kind": "skirt",
+      "formality": 1,
+      "shape": "a long tiered skirt below the knee",
+      "name": "Tiered skirt",
+      "category": "bottoms",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "pink",
+      "pattern": "plain",
+      "tags": [
+        "skirt",
+        "midi",
+        "long"
+      ],
+      "asset": "toigo_tiered_skirt",
+      "author": "MargaretToigo",
+      "pack": "skirts01"
+    },
+    {
+      "id": "halter-midi-dress",
+      "kind": "dress",
+      "formality": 1,
+      "shape": "a midi-length halter-neck dress",
+      "name": "Halter midi dress",
+      "category": "dresses",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "red",
+      "pattern": "printed",
+      "tags": [
+        "dress",
+        "midi",
+        "summer"
+      ],
+      "asset": "toigo_halter_dress_midi",
+      "author": "MargaretToigo",
+      "pack": "dress01"
+    },
+    {
+      "id": "pointed-flats",
+      "kind": "flats",
+      "formality": 1,
+      "shape": "pointed flat shoes",
+      "name": "Pointed flats",
+      "category": "shoes",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "tan",
+      "pattern": "animal",
+      "tags": [
+        "flats"
+      ],
+      "asset": "toigo_flats",
+      "author": "MargaretToigo",
+      "pack": "shoes01"
+    },
+    {
+      "id": "bow-ballet-flats",
+      "kind": "flats",
+      "formality": 1,
+      "shape": "ballet flats with a bow",
+      "name": "Bow ballet flats",
+      "category": "shoes",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "pink",
+      "pattern": "plain",
+      "tags": [
+        "flats"
+      ],
+      "asset": "toigo_ballet_flats_with_bows",
+      "author": "MargaretToigo",
+      "pack": "shoes01"
+    },
+    {
+      "id": "heeled-ankle-booties",
+      "kind": "boots",
+      "formality": 2,
+      "shape": "heeled ankle booties",
+      "name": "Heeled ankle booties",
+      "category": "shoes",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "burgundy",
+      "pattern": "plain",
+      "tags": [
+        "boots",
+        "heels"
+      ],
+      "asset": "toigo_stiletto_booties",
+      "author": "MargaretToigo",
+      "pack": "shoes01"
+    },
+    {
+      "id": "mary-jane-shoes",
+      "kind": "flats",
+      "formality": 1,
+      "shape": "flat mary jane shoes with a strap",
+      "name": "Mary jane shoes",
+      "category": "shoes",
+      "fits": [
+        "female"
+      ],
+      "body": "female",
+      "colour": "black",
+      "pattern": "plain",
+      "tags": [
+        "flats"
+      ],
+      "asset": "toigo_mj_cloth_shoes",
+      "author": "MargaretToigo",
+      "pack": "shoes01"
+    }
+  ]
+}

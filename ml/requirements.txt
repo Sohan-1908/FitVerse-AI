@@ -1,0 +1,7 @@
+# Optional research environment for ml/feasibility (separate from the web API, which does not need it).
+# PyTorch with CUDA must come from the PyTorch index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
+mediapipe>=0.10.14
+opencv-python>=4.10
+numpy>=1.26

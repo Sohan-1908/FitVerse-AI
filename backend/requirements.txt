@@ -1,0 +1,26 @@
+# Web API (light; no ML). Install with: pip install -r requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlmodel>=0.0.22
+pydantic-settings>=2.4
+email-validator>=2.2
+argon2-cffi>=23.1
+pyjwt>=2.9
+google-auth>=2.34
+requests>=2.32
+
+# Tests
+pytest>=8.3
+httpx>=0.27
+
+# Avatar pipeline (CPU; no PyTorch needed for the default landmarks + parametric body option)
+mediapipe>=0.10.14
+opencv-python-headless>=4.10
+numpy>=1.26
+trimesh>=4.4
+pillow>=10.4
+python-multipart>=0.0.9
+
+# Garment recognition for try-on (Marqo-FashionSigLIP as ONNX, CPU; model files: see ml/README.md)
+onnxruntime>=1.20
+tokenizers>=0.20

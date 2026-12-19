@@ -1,0 +1,1405 @@
+{
+  "about": "Wearlens' accessory catalogue: the only accessories the stylist and the local model may recommend. Generic items (no brands, prices or stock). tone: the colour family they bring (silver, gold, black, brown, colour). styles: sport, casual, smart. formality: lowest and highest of 0 casual, 1 smart-casual, 2 smart. asset: the 3D model worn on the avatar, or null (named only): \"fitverse\", modelled and fitted to the avatar in Blender from \"model\" (ml/blender/accessories_3d.py: watch on the left wrist, bracelet on the right, ring on the right ring finger; no chains or necklaces: they came out through the neck of the top). Earrings, necklaces and nail polish are named for her looks (no 3D model); hex: a nail polish's colour; \"avaturn-belt\", the belt of the user's own Avaturn shirt-and-jeans export, worn with a tucked top. fits: whose looks it is offered for (both when not given).",
+  "version": 6,
+  "items": [
+    {
+      "id": "steel-watch",
+      "category": "watch",
+      "name": "Classic steel watch",
+      "phrase": "a classic steel watch",
+      "material": "stainless steel",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#c4c8ce",
+        "strap_finish": "metal",
+        "case": "#c4c8ce",
+        "dial": "#1d2330"
+      }
+    },
+    {
+      "id": "leather-strap-watch",
+      "category": "watch",
+      "name": "Leather-strap watch",
+      "phrase": "a leather-strap watch",
+      "material": "brown leather strap, steel case",
+      "colour": "brown",
+      "tone": "brown",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#5a3a22",
+        "case": "#c4c8ce",
+        "dial": "#ece7dc",
+        "hands": "#2a2a2a"
+      }
+    },
+    {
+      "id": "dress-watch",
+      "category": "watch",
+      "name": "Leather-strap dress watch",
+      "phrase": "a leather-strap dress watch",
+      "material": "black leather strap, gold-tone case",
+      "colour": "black and gold",
+      "tone": "gold",
+      "styles": [
+        "smart"
+      ],
+      "formality": [
+        2,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#1b1b1d",
+        "case": "#d2ad62",
+        "dial": "#f3efe6",
+        "hands": "#d2ad62",
+        "case_r": 0.018,
+        "case_h": 0.006,
+        "width": 0.016
+      }
+    },
+    {
+      "id": "sports-watch",
+      "category": "watch",
+      "name": "Sports watch",
+      "phrase": "a sports watch",
+      "material": "black resin",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport",
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#1a1b1e",
+        "strap_finish": "plastic",
+        "case": "#1a1b1e",
+        "case_finish": "plastic",
+        "dial": "#0c0e12",
+        "hands": "#d9dde3",
+        "case_r": 0.022,
+        "case_h": 0.011,
+        "width": 0.022,
+        "thick": 0.003
+      }
+    },
+    {
+      "id": "fitness-band",
+      "category": "watch",
+      "name": "Fitness band",
+      "phrase": "a fitness band",
+      "material": "silicone",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "shape": "rect",
+        "strap": "#1a1b1e",
+        "strap_finish": "silicone",
+        "case": "#1a1b1e",
+        "case_finish": "plastic",
+        "dial": "#0a0b0e",
+        "rx": 0.017,
+        "ry": 0.0095,
+        "case_h": 0.006,
+        "width": 0.017
+      }
+    },
+    {
+      "id": "leather-bracelet",
+      "category": "bracelet",
+      "name": "Leather bracelet",
+      "phrase": "a leather bracelet",
+      "material": "brown leather",
+      "colour": "brown",
+      "tone": "brown",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "band",
+        "colour": "#5a3a22",
+        "finish": "leather",
+        "width": 0.008,
+        "thick": 0.0022
+      }
+    },
+    {
+      "id": "beaded-bracelet",
+      "category": "bracelet",
+      "name": "Beaded bracelet",
+      "phrase": "a beaded bracelet",
+      "material": "wooden beads",
+      "colour": "dark brown",
+      "tone": "brown",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "beads",
+        "colour": "#4a3426",
+        "finish": "wood"
+      }
+    },
+    {
+      "id": "silver-chain-bracelet",
+      "category": "bracelet",
+      "name": "Silver chain bracelet",
+      "phrase": "a silver chain bracelet",
+      "material": "sterling silver",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "chain",
+        "colour": "#c4c8ce",
+        "finish": "metal"
+      }
+    },
+    {
+      "id": "silicone-wristband",
+      "category": "bracelet",
+      "name": "Silicone wristband",
+      "phrase": "a silicone wristband",
+      "material": "silicone",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "band",
+        "colour": "#1a1b1e",
+        "finish": "silicone",
+        "width": 0.012,
+        "thick": 0.0022
+      }
+    },
+    {
+      "id": "silver-ring",
+      "category": "ring",
+      "name": "Silver ring",
+      "phrase": "a silver ring",
+      "material": "sterling silver",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#c4c8ce"
+      }
+    },
+    {
+      "id": "signet-ring",
+      "category": "ring",
+      "name": "Signet ring",
+      "phrase": "a signet ring",
+      "material": "silver",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#c4c8ce",
+        "signet": true,
+        "width": 0.005
+      }
+    },
+    {
+      "id": "gold-band-ring",
+      "category": "ring",
+      "name": "Gold band ring",
+      "phrase": "a gold band ring",
+      "material": "gold-tone metal",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "smart"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#d2ad62"
+      }
+    },
+    {
+      "id": "black-steel-ring",
+      "category": "ring",
+      "name": "Black steel ring",
+      "phrase": "a black steel ring",
+      "material": "black stainless steel",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#2b2c30",
+        "width": 0.005
+      }
+    },
+    {
+      "id": "navy-dial-watch",
+      "category": "watch",
+      "name": "Navy-dial steel watch",
+      "phrase": "a steel watch with a navy dial",
+      "material": "steel bracelet and case, navy dial",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#c4c8ce",
+        "strap_finish": "metal",
+        "case": "#c4c8ce",
+        "dial": "#1f2d4f",
+        "hands": "#e8e8ea"
+      }
+    },
+    {
+      "id": "tan-field-watch",
+      "category": "watch",
+      "name": "Field watch",
+      "phrase": "a field watch on a tan leather strap",
+      "material": "tan leather strap, steel case",
+      "colour": "tan",
+      "tone": "brown",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#a5754a",
+        "case": "#c4c8ce",
+        "dial": "#2b3326",
+        "hands": "#e6e2d0"
+      }
+    },
+    {
+      "id": "olive-canvas-watch",
+      "category": "watch",
+      "name": "Canvas-strap watch",
+      "phrase": "a watch on an olive canvas strap",
+      "material": "olive canvas strap, black case",
+      "colour": "olive",
+      "tone": "colour",
+      "styles": [
+        "casual",
+        "sport"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#5a5f3e",
+        "strap_finish": "silicone",
+        "case": "#2a2b2e",
+        "dial": "#15171a",
+        "hands": "#e8e8ea"
+      }
+    },
+    {
+      "id": "white-sports-watch",
+      "category": "watch",
+      "name": "White sports watch",
+      "phrase": "a white sports watch",
+      "material": "white resin strap and case",
+      "colour": "white",
+      "tone": "colour",
+      "styles": [
+        "sport",
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#ecebe6",
+        "strap_finish": "plastic",
+        "case": "#ecebe6",
+        "case_finish": "plastic",
+        "dial": "#1a1b1e",
+        "hands": "#ecebe6"
+      }
+    },
+    {
+      "id": "rose-gold-mesh-watch",
+      "category": "watch",
+      "name": "Rose-gold mesh watch",
+      "phrase": "a rose-gold mesh watch",
+      "material": "rose-gold mesh strap and case",
+      "colour": "rose gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#c9937a",
+        "strap_finish": "metal",
+        "case": "#c9937a",
+        "dial": "#f3ede6",
+        "hands": "#8a5a48",
+        "case_r": 0.015,
+        "width": 0.014
+      },
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "gold-link-watch",
+      "category": "watch",
+      "name": "Gold link watch",
+      "phrase": "a gold link watch",
+      "material": "gold-tone bracelet and case",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "smart",
+        "casual"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "watch",
+        "strap": "#d2ad62",
+        "strap_finish": "metal",
+        "case": "#d2ad62",
+        "dial": "#f3efe6",
+        "hands": "#5a4320"
+      }
+    },
+    {
+      "id": "gold-chain-bracelet",
+      "category": "bracelet",
+      "name": "Gold chain bracelet",
+      "phrase": "a gold chain bracelet",
+      "material": "gold-tone chain",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "chain",
+        "colour": "#d2ad62",
+        "finish": "metal"
+      }
+    },
+    {
+      "id": "navy-cord-bracelet",
+      "category": "bracelet",
+      "name": "Braided cord bracelet",
+      "phrase": "a navy braided cord bracelet",
+      "material": "navy braided cord",
+      "colour": "navy",
+      "tone": "colour",
+      "styles": [
+        "casual",
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "band",
+        "colour": "#25304d",
+        "finish": "leather",
+        "width": 0.006,
+        "thick": 0.003
+      }
+    },
+    {
+      "id": "stone-bead-bracelet",
+      "category": "bracelet",
+      "name": "Stone bead bracelet",
+      "phrase": "a black stone bead bracelet",
+      "material": "matte black stone beads",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "beads",
+        "colour": "#26272b",
+        "finish": "stone",
+        "bead": 0.0046
+      }
+    },
+    {
+      "id": "tan-leather-cuff",
+      "category": "bracelet",
+      "name": "Tan leather cuff",
+      "phrase": "a tan leather cuff",
+      "material": "tan leather",
+      "colour": "tan",
+      "tone": "brown",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "band",
+        "colour": "#a5754a",
+        "finish": "leather",
+        "width": 0.016,
+        "thick": 0.0025
+      },
+      "fits": [
+        "male"
+      ]
+    },
+    {
+      "id": "pearl-bracelet",
+      "category": "bracelet",
+      "name": "Pearl bracelet",
+      "phrase": "a pearl bracelet",
+      "material": "small white pearls",
+      "colour": "white",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "beads",
+        "colour": "#f1ece2",
+        "finish": "pearl",
+        "bead": 0.0034
+      },
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "rose-gold-bangle",
+      "category": "bracelet",
+      "name": "Rose-gold bangle",
+      "phrase": "a slim rose-gold bangle",
+      "material": "rose-gold metal",
+      "colour": "rose gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "band",
+        "colour": "#c9937a",
+        "finish": "metal",
+        "width": 0.004,
+        "thick": 0.002
+      },
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "white-silicone-band",
+      "category": "bracelet",
+      "name": "White silicone band",
+      "phrase": "a white silicone wristband",
+      "material": "white silicone",
+      "colour": "white",
+      "tone": "colour",
+      "styles": [
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "bracelet",
+        "shape": "band",
+        "colour": "#ecebe6",
+        "finish": "silicone",
+        "width": 0.012,
+        "thick": 0.0022
+      }
+    },
+    {
+      "id": "rose-gold-ring",
+      "category": "ring",
+      "name": "Rose-gold ring",
+      "phrase": "a rose-gold ring",
+      "material": "rose-gold band",
+      "colour": "rose gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#c9937a",
+        "width": 0.003
+      }
+    },
+    {
+      "id": "onyx-signet-ring",
+      "category": "ring",
+      "name": "Onyx signet ring",
+      "phrase": "a silver signet ring with black onyx",
+      "material": "silver, black onyx face",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#c4c8ce",
+        "signet": true,
+        "top": "#141416",
+        "width": 0.005
+      },
+      "fits": [
+        "male"
+      ]
+    },
+    {
+      "id": "thin-gold-band",
+      "category": "ring",
+      "name": "Thin gold band",
+      "phrase": "a thin gold band",
+      "material": "fine gold band",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#d2ad62",
+        "width": 0.0022,
+        "thick": 0.001
+      },
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "matte-titanium-ring",
+      "category": "ring",
+      "name": "Matte titanium ring",
+      "phrase": "a matte titanium ring",
+      "material": "brushed grey titanium",
+      "colour": "grey",
+      "tone": "silver",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": "fitverse",
+      "model": {
+        "kind": "ring",
+        "colour": "#7d8086",
+        "width": 0.006,
+        "finish": "brushed"
+      }
+    },
+    {
+      "id": "leather-belt",
+      "category": "belt",
+      "name": "Leather belt",
+      "phrase": "a leather belt",
+      "material": "leather, metal buckle",
+      "colour": "as the user's own belt",
+      "tone": "brown",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": "avaturn-belt"
+    },
+    {
+      "id": "running-belt",
+      "category": "belt",
+      "name": "Running belt",
+      "phrase": "a running belt",
+      "material": "stretch fabric",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null
+    },
+    {
+      "id": "baseball-cap",
+      "category": "cap",
+      "name": "Baseball cap",
+      "phrase": "a baseball cap",
+      "material": "cotton twill",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport",
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null
+    },
+    {
+      "id": "headband",
+      "category": "cap",
+      "name": "Headband",
+      "phrase": "a headband",
+      "material": "stretch cotton",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null
+    },
+    {
+      "id": "beanie",
+      "category": "cap",
+      "name": "Beanie",
+      "phrase": "a beanie",
+      "material": "knit",
+      "colour": "charcoal",
+      "tone": "black",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null
+    },
+    {
+      "id": "crossbody-bag",
+      "category": "bag",
+      "name": "Crossbody bag",
+      "phrase": "a crossbody bag",
+      "material": "nylon",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null
+    },
+    {
+      "id": "canvas-tote",
+      "category": "bag",
+      "name": "Canvas tote",
+      "phrase": "a canvas tote",
+      "material": "cotton canvas",
+      "colour": "natural",
+      "tone": "colour",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null
+    },
+    {
+      "id": "gym-duffel",
+      "category": "bag",
+      "name": "Gym duffel bag",
+      "phrase": "a gym duffel bag",
+      "material": "nylon",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null
+    },
+    {
+      "id": "leather-briefcase",
+      "category": "bag",
+      "name": "Leather briefcase",
+      "phrase": "a leather briefcase",
+      "material": "brown leather",
+      "colour": "brown",
+      "tone": "brown",
+      "styles": [
+        "smart"
+      ],
+      "formality": [
+        2,
+        2
+      ],
+      "asset": null
+    },
+    {
+      "id": "water-bottle",
+      "category": "other",
+      "name": "Sports water bottle",
+      "phrase": "a sports water bottle",
+      "material": "steel",
+      "colour": "black",
+      "tone": "black",
+      "styles": [
+        "sport"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null
+    },
+    {
+      "id": "pocket-square",
+      "category": "other",
+      "name": "Pocket square",
+      "phrase": "a pocket square",
+      "material": "cotton",
+      "colour": "white",
+      "tone": "colour",
+      "styles": [
+        "smart"
+      ],
+      "formality": [
+        2,
+        2
+      ],
+      "asset": null
+    },
+    {
+      "id": "cufflinks",
+      "category": "other",
+      "name": "Polished cufflinks",
+      "phrase": "polished cufflinks",
+      "material": "polished steel",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "smart"
+      ],
+      "formality": [
+        2,
+        2
+      ],
+      "asset": null
+    },
+    {
+      "id": "silver-stud-earrings",
+      "category": "earrings",
+      "name": "Silver stud earrings",
+      "phrase": "silver stud earrings",
+      "material": "sterling silver",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "gold-stud-earrings",
+      "category": "earrings",
+      "name": "Gold stud earrings",
+      "phrase": "gold stud earrings",
+      "material": "gold-plated",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "gold-hoop-earrings",
+      "category": "earrings",
+      "name": "Gold hoop earrings",
+      "phrase": "gold hoop earrings",
+      "material": "gold-plated",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "small-silver-hoops",
+      "category": "earrings",
+      "name": "Small silver hoops",
+      "phrase": "small silver hoops",
+      "material": "sterling silver",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "sport",
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "pearl-drop-earrings",
+      "category": "earrings",
+      "name": "Pearl drop earrings",
+      "phrase": "pearl drop earrings",
+      "material": "pearl and silver",
+      "colour": "white",
+      "tone": "silver",
+      "styles": [
+        "smart",
+        "casual"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "tassel-earrings",
+      "category": "earrings",
+      "name": "Tassel earrings",
+      "phrase": "colourful tassel earrings",
+      "material": "cotton thread",
+      "colour": "multicolour",
+      "tone": "colour",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "gold-pendant-necklace",
+      "category": "necklace",
+      "name": "Fine gold pendant",
+      "phrase": "a fine gold pendant necklace",
+      "material": "gold-plated",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "silver-pendant-necklace",
+      "category": "necklace",
+      "name": "Silver pendant",
+      "phrase": "a silver pendant necklace",
+      "material": "sterling silver",
+      "colour": "silver",
+      "tone": "silver",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "pearl-necklace",
+      "category": "necklace",
+      "name": "Pearl necklace",
+      "phrase": "a pearl strand necklace",
+      "material": "freshwater pearls",
+      "colour": "white",
+      "tone": "silver",
+      "styles": [
+        "smart"
+      ],
+      "formality": [
+        1,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "layered-gold-chains",
+      "category": "necklace",
+      "name": "Layered gold chains",
+      "phrase": "layered fine gold chains",
+      "material": "gold-plated",
+      "colour": "gold",
+      "tone": "gold",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "beaded-necklace",
+      "category": "necklace",
+      "name": "Beaded necklace",
+      "phrase": "a beaded boho necklace",
+      "material": "wood and glass beads",
+      "colour": "multicolour",
+      "tone": "colour",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        0
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ]
+    },
+    {
+      "id": "nude-nail-polish",
+      "category": "nails",
+      "name": "Nude nail polish",
+      "phrase": "nude nail polish",
+      "material": "nail polish",
+      "colour": "nude",
+      "tone": "colour",
+      "styles": [
+        "sport",
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#d6ae98"
+    },
+    {
+      "id": "clear-gloss-nails",
+      "category": "nails",
+      "name": "Clear gloss nails",
+      "phrase": "clear gloss on the nails",
+      "material": "nail polish",
+      "colour": "clear",
+      "tone": "colour",
+      "styles": [
+        "sport",
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#f1e9e2"
+    },
+    {
+      "id": "classic-red-nail-polish",
+      "category": "nails",
+      "name": "Classic red nail polish",
+      "phrase": "classic red nail polish",
+      "material": "nail polish",
+      "colour": "red",
+      "tone": "colour",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#b3202d"
+    },
+    {
+      "id": "soft-pink-nail-polish",
+      "category": "nails",
+      "name": "Soft pink nail polish",
+      "phrase": "soft pink nail polish",
+      "material": "nail polish",
+      "colour": "pink",
+      "tone": "colour",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#e8a3b5"
+    },
+    {
+      "id": "burgundy-nail-polish",
+      "category": "nails",
+      "name": "Burgundy nail polish",
+      "phrase": "burgundy nail polish",
+      "material": "nail polish",
+      "colour": "burgundy",
+      "tone": "colour",
+      "styles": [
+        "casual",
+        "smart"
+      ],
+      "formality": [
+        0,
+        2
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#5e1a2b"
+    },
+    {
+      "id": "coral-nail-polish",
+      "category": "nails",
+      "name": "Coral nail polish",
+      "phrase": "coral nail polish",
+      "material": "nail polish",
+      "colour": "coral",
+      "tone": "colour",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#ef7a5e"
+    },
+    {
+      "id": "navy-nail-polish",
+      "category": "nails",
+      "name": "Navy nail polish",
+      "phrase": "navy nail polish",
+      "material": "nail polish",
+      "colour": "navy",
+      "tone": "colour",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#25304d"
+    },
+    {
+      "id": "white-nail-polish",
+      "category": "nails",
+      "name": "White nail polish",
+      "phrase": "white nail polish",
+      "material": "nail polish",
+      "colour": "white",
+      "tone": "colour",
+      "styles": [
+        "sport",
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#f2f2ee"
+    },
+    {
+      "id": "lilac-nail-polish",
+      "category": "nails",
+      "name": "Lilac nail polish",
+      "phrase": "lilac nail polish",
+      "material": "nail polish",
+      "colour": "lilac",
+      "tone": "colour",
+      "styles": [
+        "casual"
+      ],
+      "formality": [
+        0,
+        1
+      ],
+      "asset": null,
+      "fits": [
+        "female"
+      ],
+      "hex": "#b7a0d0"
+    }
+  ]
+}
