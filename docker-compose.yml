@@ -1,0 +1,40 @@
+# FitVerse online on one server: the app plus Caddy for HTTPS. See docs/DEPLOY.md.
+#   SITE_DOMAIN=fitverse.example.com docker compose up -d --build
+services:
+  app:
+    build: .
+    image: fitverse:latest
+    restart: unless-stopped
+    env_file:
+      - path: backend/.env   # optional: GOOGLE_CLIENT_ID, SECRET_KEY, ...
+        required: false
+    environment:
+      # Only Caddy can reach the app (its port isn't published), so its X-Forwarded-For is trusted.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - fitverse-data:/data
+    expose:
+      - "8000"
+    # A Blender build uses all cores and ~2.5 GB of RAM; leave room for the web requests.
+    mem_limit: 6g
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN to your domain, e.g. fitverse.example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  fitverse-data:
+  caddy-data:
+  caddy-config:

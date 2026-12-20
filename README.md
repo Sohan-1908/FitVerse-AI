@@ -31,6 +31,17 @@ docs/       Plan and licence register
 scripts/    setup.ps1, dev.ps1
 ```
 
+## Run it online (Docker)
+
+One image holds the website, the API and the whole Blender pipeline, CPU only. On a Linux server
+with a domain pointed at it:
+
+```bash
+SITE_DOMAIN=fitverse.example.com docker compose up -d --build
+```
+
+See [docs/DEPLOY.md](docs/DEPLOY.md) for server size, HTTPS, backups and the current limits.
+
 ## Setup (Windows)
 
 Needs Node 20+, Python 3.12 and an NVIDIA driver (for the ML part).

@@ -7,6 +7,7 @@ cosine similarity.
 
 from __future__ import annotations
 
+import os
 import re
 import threading
 from functools import lru_cache
@@ -42,11 +43,13 @@ def _canonicalize(text: str) -> str:
 
 class FashionModel:
     def __init__(self, d: Path):
+        os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")  # read when onnxruntime loads
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
         if not available():
             raise FashionModelMissing(f"Fashion model files not found in {d}")
+        ort.disable_telemetry_events()  # onnxruntime reports usage to Microsoft unless told not to
         opts = ort.SessionOptions()
         opts.log_severity_level = 3
         cpu = ["CPUExecutionProvider"]

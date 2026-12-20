@@ -1,0 +1,12 @@
+# Caddy gets and renews the HTTPS certificate for SITE_DOMAIN by itself (ports 80 and 443 open).
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	# Avaturn GLBs can be up to 80 MB.
+	request_body {
+		max_size 100MB
+	}
+	reverse_proxy app:8000 {
+		# The app trusts this header only from a Cloudflare tunnel; never pass a visitor's own.
+		header_up -Cf-Connecting-Ip
+	}
+}

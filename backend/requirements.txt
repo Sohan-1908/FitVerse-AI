@@ -23,4 +23,4 @@ python-multipart>=0.0.9
 
 # Garment recognition for try-on (Marqo-FashionSigLIP as ONNX, CPU; model files: see ml/README.md)
 onnxruntime>=1.20
-tokenizers>=0.20
+tokenizers>=0.20,<1  # 1.0 removed Tokenizer.encode, which fashion.py uses

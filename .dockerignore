@@ -1,0 +1,14 @@
+# Keep the build context small and never send private data or local setups into the image.
+.git
+data/
+**/.env
+**/node_modules
+**/__pycache__
+**/.venv
+**/.pytest_cache
+frontend/dist
+frontend/public/mediapipe
+ml/makehuman/
+ml/models/
+ml/vendor/
+ml/feasibility/out/
