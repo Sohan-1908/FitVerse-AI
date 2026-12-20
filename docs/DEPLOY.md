@@ -19,6 +19,15 @@ loading); a catalogue garment about 33 s to render. Blender jobs run **one at a 
 handle roughly 1–4 try-ons a minute and further visitors wait in line. That's fine for testing and
 a small launch, not for a busy store (see *Limits* below).
 
+## Test it free in GitHub Codespaces
+
+On GitHub: **Code → Codespaces → Create codespace on main**. The terminal builds and starts
+FitVerse (about 10 minutes the first time) and prints an `https://…app.github.dev` address. Open it
+in any browser signed in to GitHub, phone included. It's private to your GitHub account. Free
+accounts get 120 core-hours a month (60 hours on the default 2-core machine). **Stop** the codespace
+when you're done, and delete it when you've finished testing, because its ~12 GB of disk counts
+against the free 15 GB-month of storage.
+
 ## Deploy on a server (VPS) with your own domain
 
 1. Get an **x86-64** Linux server with Ubuntu 24.04 (for example Hetzner CCX23, DigitalOcean, or
