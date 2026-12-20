@@ -1,5 +1,6 @@
 # FitVerse online on one server: the app plus Caddy for HTTPS. See docs/DEPLOY.md.
-#   SITE_DOMAIN=fitverse.example.com docker compose up -d --build
+#   echo "SITE_DOMAIN=fitverse.example.com" > .env   (once; compose reads it every time)
+#   docker compose up -d --build
 services:
   app:
     build: .

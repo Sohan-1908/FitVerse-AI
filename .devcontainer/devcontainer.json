@@ -1,0 +1,16 @@
+// GitHub Codespaces: a free cloud machine that builds and runs FitVerse (docs/DEPLOY.md).
+// Open the repo on GitHub > Code > Codespaces > Create codespace. The terminal shows the progress
+// and, when ready, the https address to open (also on a phone, signed in to GitHub).
+{
+  "name": "FitVerse",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "memory": "8gb", "storage": "32gb" },
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "FitVerse", "onAutoForward": "notify" }
+  },
+  "postAttachCommand": "bash scripts/codespace.sh"
+}

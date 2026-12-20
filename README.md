@@ -37,7 +37,8 @@ One image holds the website, the API and the whole Blender pipeline, CPU only. O
 with a domain pointed at it:
 
 ```bash
-SITE_DOMAIN=fitverse.example.com docker compose up -d --build
+echo "SITE_DOMAIN=fitverse.example.com" > .env
+docker compose up -d --build
 ```
 
 See [docs/DEPLOY.md](docs/DEPLOY.md) for server size, HTTPS, backups and the current limits.
