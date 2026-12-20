@@ -21,13 +21,18 @@ a small launch, not for a busy store (see *Limits* below).
 
 ## Deploy on a server (VPS) with your own domain
 
-1. Get a Linux server (for example Hetzner CCX23 or CPX41, DigitalOcean, or AWS c7i.xlarge) and a
-   domain. Point the domain's DNS `A` record at the server's IP.
-2. Install Docker, copy the repository to the server, then:
+1. Get an **x86-64** Linux server with Ubuntu 24.04 (for example Hetzner CCX23, DigitalOcean, or
+   AWS c7i.xlarge; not an ARM server, because the Blender build is x86-64 only). Point a domain's
+   DNS `A` record at the server's IP. To test without a domain, use `<ip-with-dashes>.sslip.io`
+   (e.g. `203-0-113-7.sslip.io`), which already points at that IP.
+2. Install Docker, get the repository onto the server (it's private, so sign in first with
+   `gh auth login`, then `gh repo clone Sohan-1908/FitVerse-AI`), then in its folder:
    ```bash
-   SITE_DOMAIN=fitverse.example.com docker compose up -d --build
+   echo "SITE_DOMAIN=fitverse.example.com" > .env
+   docker compose up -d --build
    ```
-   The first build downloads about 1.3 GB and takes a few minutes. Caddy gets the HTTPS
+   Compose reads `SITE_DOMAIN` from `.env` for every later command too (`logs`, `restart`,
+   `down`). The first build downloads about 1.3 GB and takes a few minutes. Caddy gets the HTTPS
    certificate by itself (ports 80 and 443 must be open).
 3. Open `https://fitverse.example.com`. On the first start the app renders the garment catalogue in
    the background (about 18 minutes on 4 cores). Try-ons still work meanwhile, just slower (28 s
@@ -55,7 +60,7 @@ reached the app directly. The bundled Caddy setup strips that header for the sam
   docker run --rm -v fitverse_fitverse-data:/data -v "$PWD":/backup debian tar czf /backup/fitverse-data.tgz -C /data .
   ```
   It holds personal data (avatars are made from people's photos). Keep backups private.
-- Update: `git pull && SITE_DOMAIN=... docker compose up -d --build`. The data volume is kept.
+- Update: `git pull && docker compose up -d --build`. The data volume is kept.
 - Logs: `docker compose logs -f app`. Health: `https://<domain>/api/health` should show
   `"avatar_engine": "makehuman"` and `"garment_recognition": true`.
 
