@@ -13,10 +13,11 @@ packages come from `backend/requirements.lock` (exact versions that passed the t
 | RAM | 8 GB | 16 GB |
 | Disk | 20 GB (image 6.4 GB unpacked, 2.3 GB download, + data) | 40 GB |
 
-Measured on 4 cores with no GPU: avatar from photos about 8 s, try-on 12–20 s, a catalogue garment
-about 33 s to render. Blender jobs run **one at a time**, so 4 cores handle roughly 3–5 try-ons a
-minute. Further visitors wait in line. That's fine for testing and a small launch, not for a busy
-store (see *Limits* below).
+Measured on 4 cores with no GPU: avatar from photos about 8 s; try-on 12–20 s for a top or
+trousers, about 60 s for a dress, and about 30 s for the first one after a restart (models
+loading); a catalogue garment about 33 s to render. Blender jobs run **one at a time**, so 4 cores
+handle roughly 1–4 try-ons a minute and further visitors wait in line. That's fine for testing and
+a small launch, not for a busy store (see *Limits* below).
 
 ## Deploy on a server (VPS) with your own domain
 
@@ -72,4 +73,5 @@ reached the app directly. The bundled Caddy setup strips that header for the sam
   publish the image itself, you must also offer their source. The MakeHuman assets are CC0;
   FashionSigLIP is Apache-2.0. See `docs/LICENSES.md`.
 - The optional Qwen3-VL model (`LOCAL_MODEL`) is off in the image.
-- onnxruntime's usage telemetry to Microsoft is switched off in `app/tryon/fashion.py`.
+- onnxruntime's usage telemetry to Microsoft is switched off (`ORT_DISABLE_TELEMETRY=1`, set in the
+  image and by `app/tryon/fashion.py`).

@@ -91,7 +91,8 @@ ENV DATA_DIR=/data \
     LOCAL_MODEL=off \
     API_DOCS=false \
     PYTHONUNBUFFERED=1 \
-    FORWARDED_ALLOW_IPS=127.0.0.1
+    FORWARDED_ALLOW_IPS=127.0.0.1 \
+    ORT_DISABLE_TELEMETRY=1
 RUN mkdir -p /data && chown fitverse:fitverse /data
 USER fitverse
 VOLUME /data

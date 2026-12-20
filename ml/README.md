@@ -35,10 +35,11 @@ is not touched, because the backend points Blender at a project-local profile th
 `BLENDER_USER_RESOURCES`.
 
 **Linux (no GPU):** the same steps work with a Linux Blender build on `PATH` (checked with Blender
-5.3.1 on 4 CPU cores: avatar build about 7 s, try-on 12 to 20 s). MediaPipe and Blender need the
-system GL/X libraries, e.g. on Ubuntu `apt-get install libegl1 libgles2 libgl1 libxi6 libxxf86vm1
-libxfixes3 libxrender1 libxkbcommon0 libsm6`; without `libEGL.so.1` every photo avatar fails. Package
-step 2 with `cd ml/makehuman/mpfb2/src/mpfb && zip -r ../../../mpfb-2.0.18.zip .`.
+5.3.1 on 4 CPU cores: avatar build about 7 s, try-on 12 to 20 s, a dress about 60 s). MediaPipe,
+OpenCV and Blender need system libraries; on Ubuntu 24.04: `apt-get install libegl1 libegl-mesa0
+libgl1 libgl1-mesa-dri libgles2 libopengl0 libglib2.0-0t64 libxt6t64 libxi6 libxxf86vm1 libxfixes3
+libxrender1 libxkbcommon0 libsm6` (the `Dockerfile` has the full list). Without `libEGL.so.1` every
+photo avatar fails. Package step 2 with `cd ml/makehuman/mpfb2/src/mpfb && zip -r ../../../mpfb-2.0.18.zip .`.
 
 1. **You:** install Blender 4.2 or newer (tested with 5.3) from <https://www.blender.org/download/>.
    The backend finds it on `PATH` or under `C:\Program Files\Blender Foundation\`. Otherwise set
