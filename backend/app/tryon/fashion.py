@@ -47,6 +47,7 @@ class FashionModel:
 
         if not available():
             raise FashionModelMissing(f"Fashion model files not found in {d}")
+        ort.disable_telemetry_events()  # onnxruntime reports usage to Microsoft unless told not to
         opts = ort.SessionOptions()
         opts.log_severity_level = 3
         cpu = ["CPUExecutionProvider"]
