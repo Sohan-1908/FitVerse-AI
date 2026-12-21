@@ -291,7 +291,7 @@ def mhmat_textures(mhmat):
     with open(mhmat, encoding="utf-8") as f:
         for line in f:
             p = line.split(None, 1)
-            if len(p) == 2 and p[0] in ("diffuseTexture", "normalmapTexture"):
+            if len(p) == 2 and p[0] in ("diffuseTexture", "normalmapTexture", "aomapTexture"):
                 path = os.path.normpath(os.path.join(folder, p[1].strip()))
                 if os.path.exists(path):
                     out[p[0]] = path
@@ -412,7 +412,22 @@ DETAIL_FLOOR = 0.22  # (linear-ish 0..1 lightness: a texture darker than this on
 # its detail as differences, not ratios)
 
 
-def garment_texture_recoloured(px, colour_hex, flatten=False, texels=None, within=None):
+def plain_shade(ao, solid):
+    """Light and shade for a plain dye, from the garment's ambient-occlusion map: its folds and seams
+    without the print. Flattening a striped shirt's own texture left blotches where the stripes blurred
+    unevenly (a dark smudge on a black shirt's shoulder). The AO's near-black bands (where the asset's
+    cuffs and collar sit under a jacket) would be dark rings on a plain shirt: they take its usual shade."""
+    a = ao[..., :3] @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    if not solid.any():
+        return a
+    med = float(np.median(a[solid]))
+    # (the band's soft edge too, or it stays as a thin dark ring)
+    band = smooth_within((a < 0.6 * med).astype(np.float32), solid, sigma=ao.shape[0] / 256) > 0.05
+    a = np.where(band, med, med + 0.7 * (a - med)).astype(np.float32)
+    return smooth_within(a, solid, sigma=max(1.0, ao.shape[0] / 512))
+
+
+def garment_texture_recoloured(px, colour_hex, flatten=False, texels=None, within=None, shade=None):
     """Dye a garment texture: the target colour times the texture's own light and shade (folds,
     stitching, knit), so it keeps its detail but not its original colour.
 
@@ -425,7 +440,8 @@ def garment_texture_recoloured(px, colour_hex, flatten=False, texels=None, withi
     lighter than black joggers, came out near white and were blurred into the joggers' seams, a glow
     and white flecks along them. Each piece is dyed against its own average shade (a layered tee's
     long-sleeve, paler than the tee, came out pink under a burgundy one), and flattened, its own
-    print (texels far from the piece's usual shade: a chest graphic, a blob once blurred) goes first."""
+    print (texels far from the piece's usual shade: a chest graphic, a blob once blurred) goes first.
+    shade: with flatten, the light and shade to use instead (plain_shade), same size as px."""
     target = hex_rgb(colour_hex)
     lum = px[..., :3] @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
     # not the empty (black/clear) atlas area: only what is black through and through (black cloth is
@@ -450,7 +466,9 @@ def garment_texture_recoloured(px, colour_hex, flatten=False, texels=None, withi
             detail[part] = d[part]
         px[..., :3] = np.clip(target[None, None, :] * detail[..., None], 0, 1)
         return px
-    if flatten and solid.any():
+    if flatten and shade is not None and shade.shape[:2] == lum.shape and solid.any():
+        lum = plain_shade(shade, solid)
+    elif flatten and solid.any():
         lum = smooth_within(lum, solid, sigma=px.shape[0] / 80)
     if texels is not None:
         mean = float(lum[texels].mean())
@@ -501,7 +519,8 @@ def garment_material(obj, name, mhclo, colour_hex=None, flatten=False):
         px = load_pixels(t["diffuseTexture"], 1024)
         cutout = bool((px[..., 3] < 0.5).mean() > 0.01)
         if colour_hex:
-            px = garment_texture_recoloured(px, colour_hex, flatten, uv_texels(obj, px.shape))
+            ao = load_pixels(t["aomapTexture"], px.shape[0]) if flatten and "aomapTexture" in t else None
+            px = garment_texture_recoloured(px, colour_hex, flatten, uv_texels(obj, px.shape), shade=ao)
         base = make_image(name, px)
     if "normalmapTexture" in t:
         nrm = make_image(name + "_n", flat_outside_islands(load_pixels(t["normalmapTexture"], 1024)))

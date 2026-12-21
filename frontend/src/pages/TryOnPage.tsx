@@ -58,10 +58,8 @@ function KindPicker({ t, onPicked }: { t: TryOn; onPicked: (x: TryOn) => void })
       setBusy(false)
     }
   }
-  return (
-    <div className="stack tight">
-      <span className="muted small">{t.status === 'failed' ? 'If it is one of these, pick it:' : 'Not right? It’s a:'}</span>
-      <div className="chips">
+  const chips = (
+    <div className="chips">
         {kinds.map((k) => (
           <button
             key={k.kind}
@@ -72,9 +70,24 @@ function KindPicker({ t, onPicked }: { t: TryOn; onPicked: (x: TryOn) => void })
             {k.label}
           </button>
         ))}
-      </div>
-      {error && <p className="err small">{error}</p>}
     </div>
+  )
+  if (t.status === 'failed')
+    return (
+      <div className="stack tight">
+        <span className="muted small">If it is one of these, pick it:</span>
+        {chips}
+        {error && <p className="err small">{error}</p>}
+      </div>
+    )
+  return (
+    <details className="small">
+      <summary>Wrong garment?</summary>
+      <div className="stack tight">
+        {chips}
+        {error && <p className="err small">{error}</p>}
+      </div>
+    </details>
   )
 }
 
@@ -198,7 +211,7 @@ function Analysis({ a }: { a: GarmentAttributes }) {
   const local = a.source !== 'fashion-siglip'
   return (
     <details className="small">
-      <summary>What Wearlens sees in your photo</summary>
+      <summary>Details</summary>
       <dl className="attributes">
         {rows.map(([k, label]) => {
           const c = a.confidence?.[k]
@@ -245,15 +258,7 @@ function Accessories({ t, picked, onPick }: { t: TryOn; picked: string | null; o
     if (!off.length) return null
     return (
       <p className="muted small">
-        Also goes with it:{' '}
-        {off.map((a, i) => (
-          <span key={a.id}>
-            {i ? ', ' : ''}
-            {a.name.toLowerCase()}
-            {a.note ? ` (${a.note.charAt(0).toLowerCase()}${a.note.slice(1)})` : ''}
-          </span>
-        ))}
-        .
+        Goes with: {off.map((a) => a.name.toLowerCase()).join(', ')}.
       </p>
     )
   }
@@ -300,9 +305,7 @@ function Expiry({ t }: { t: TryOn }) {
   if (at.getTime() - now > 7 * 24 * 3600 * 1000) return null // (kept: not on a clock)
   return (
     <p className="muted small">
-      The generated looks and your photo’s cut-out are deleted at{' '}
-      {at.toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}. Looks you save can be dressed again
-      later; your avatar is never deleted.
+      Unsaved looks are deleted {at.toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}.
     </p>
   )
 }
@@ -514,7 +517,6 @@ function DetailOf({ t, onPicked, remove }: { t: TryOn; onPicked: (x: TryOn) => v
         }
       : null
   const hasLooks = Boolean(looks?.looks.length)
-  const pct = t.confidence != null ? Math.round(t.confidence * 100) : null
   const area = areaOf(t.kind)
   const closeUp = closeUpPick ?? area === 'feet' // shoes are small in the whole-body view
   const setCloseUp = (on: boolean) => setCloseUpPick(on)
@@ -576,27 +578,16 @@ function DetailOf({ t, onPicked, remove }: { t: TryOn; onPicked: (x: TryOn) => v
         <div className="tryon-summary">
           {t.photo_url ? <img src={t.photo_url} alt="The garment you photographed" /> : <div className="tryon-ph" />}
           <div className="stack tight">
-            {t.label && (
-              <span>
-                Looks like: <b>{t.label}</b>
-                {pct != null && !t.kind_from_user && <span className="muted small"> ({pct}% sure)</span>}
-              </span>
-            )}
             {t.kind_from_user && t.kind_label && <span className="muted small">You picked: {t.kind_label}</span>}
             {t.colour_hex && (
               <span className="row tight-row">
-                Colour <span className="swatch" style={{ background: t.colour_hex }} aria-hidden />{' '}
-                <span className="muted small">{t.colour_hex}</span>
+                Colour <span className="swatch" style={{ background: t.colour_hex }} title={t.colour_hex} />
               </span>
             )}
           </div>
         </div>
-        {t.status === 'ready' && (
-          <p className="muted small">
-            Your avatar wears the closest garment Wearlens has, in your photo’s colour
-            {t.pattern === 'patterned' ? (t.printed ? ', with its print' : '; this print couldn’t be copied') : ''}.
-            {t.look ? ' The rest is the stylist’s look.' : ' The rest is what your avatar already wears; try the stylist’s looks.'}
-          </p>
+        {t.status === 'ready' && t.pattern === 'patterned' && !t.printed && (
+          <p className="muted small">Its print couldn’t be copied, only its colour.</p>
         )}
         {t.status === 'ready' && t.error && <p className="err small">{t.error}</p>}
         {t.can_tuck && t.status !== 'failed' && (
