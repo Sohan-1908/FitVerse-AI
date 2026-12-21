@@ -146,4 +146,3 @@ its `id`). No downloads. The build's report has, per accessory, whether it was p
 ## Other files here
 
 - `models/`: MediaPipe pose and face models (downloaded on first use, git-ignored).
-- `feasibility/`: the Phase 0 environment check.

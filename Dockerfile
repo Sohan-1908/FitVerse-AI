@@ -16,7 +16,6 @@ ARG NODE_IMAGE=node:22-bookworm-slim
 FROM ${NODE_IMAGE} AS web
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
-COPY frontend/scripts ./scripts
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build

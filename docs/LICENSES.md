@@ -9,12 +9,11 @@ labelled "research" switch and must never ship in a commercial build.
 |---|---|---|---|---|
 | React, Vite, React Router | Frontend | MIT | ✅ | |
 | Three.js, React Three Fiber, drei | 3D viewer | MIT | ✅ | |
-| MediaPipe Tasks (JS + Python) | Pose / face landmarks | Apache-2.0 | ✅ | |
+| MediaPipe Tasks (Python) | Pose / face landmarks | Apache-2.0 | ✅ | |
 | MediaPipe `pose_landmarker_*.task` models | Body landmarks | Apache-2.0 (Google model card) | ✅ | Re-check model card before release |
 | MediaPipe `face_landmarker.task` model | Face landmarks | Apache-2.0 (Google model card) | ✅ | Re-check model card before release |
 | FastAPI, Uvicorn, SQLModel, Pydantic | Backend | MIT / BSD | ✅ | |
 | argon2-cffi, PyJWT, google-auth | Auth | MIT / Apache-2.0 | ✅ | |
-| PyTorch | Optional research env (`ml/feasibility`), not used by the app | BSD-3 | ✅ | |
 | OpenCV | Image processing | Apache-2.0 | ✅ | |
 | NumPy | Geometry / image maths | BSD-3 | ✅ | |
 | trimesh | Avatar mesh building + GLB export | MIT | ✅ | |

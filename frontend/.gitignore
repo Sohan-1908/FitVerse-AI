@@ -24,7 +24,6 @@ dist-ssr
 *.sw?
 
 # MediaPipe WASM copied at install time
-public/mediapipe/
 public/dev-preview.glb
 dev-render.html
 public/dev-*
