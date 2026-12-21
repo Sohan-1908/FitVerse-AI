@@ -36,7 +36,7 @@ export default function ImportAvatar() {
   async function upload(files: File[]) {
     if (!bodyType || !consent || !files.length) return
     if (files.length > 2 || files.some((f) => !/\.glb$/i.test(f.name))) {
-      setError('Pick the two GLB files from Avaturn, “Avatar with animation” and “Body only (T-pose)”: no other files.')
+      setError('Upload only the two .glb files from Avaturn: “Avatar with animation” and “Body only (T-pose)”.')
       return
     }
     setBusy(true)
@@ -157,13 +157,11 @@ export default function ImportAvatar() {
       }}
     >
       <h2>Create your avatar</h2>
-      <p className="muted">
-        Your avatar is made on Avaturn from a few selfies, so it looks like you. It takes about five minutes.
-      </p>
+      <p className="muted">Made on Avaturn from a few selfies, in about five minutes.</p>
 
       <div className="stack tight">
         <b>1. About you</b>
-        <span className="muted small">Body type (picks the cut of garments)</span>
+        <span className="muted small">Body type</span>
         <div className="chips">
           {(['female', 'male'] as const).map((b) => (
             <button key={b} className={bodyType === b ? 'chip on' : 'chip'} onClick={() => setBodyType(b)}>
@@ -173,30 +171,18 @@ export default function ImportAvatar() {
         </div>
         <label className="consent">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>I agree that Wearlens stores my avatar, a likeness of me, to show garments on it. I can delete it any time.</span>
+          <span>Wearlens may keep my avatar, a likeness of me, to show clothes on it. I can delete it any time.</span>
         </label>
       </div>
 
       <div className="stack tight">
         <b>2. Make it on Avaturn</b>
         <ol className="how-to">
-          <li>Take the selfies Avaturn asks for; adjust body, skin tone and hair until it looks like you.</li>
           <li>
-            For clothes pick a <b>grey hoodie</b>, <b>blue jeans</b> and <b>white sneakers</b>: that is what your avatar
-            wears until you try something on.
+            Dress it in a <b>grey hoodie</b>, <b>blue jeans</b> and <b>white sneakers</b>.
           </li>
           <li>
-            Tap <b>Export</b> and download <b>two</b> of its three files, then come back to this tab:
-            <ul className="downloads">
-              <li>
-                <b>Avatar with animation</b>: you, dressed, with a little idle motion. This is the avatar you see.
-              </li>
-              <li>
-                <b>Body only (T-pose)</b>: you without clothes. Garments you try on are worn over this body, so they
-                fit you.
-              </li>
-            </ul>
-            You don’t need <b>Avatar (T-pose)</b>: it is the same avatar standing still.
+            Export and download <b>Avatar with animation</b> and <b>Body only (T-pose)</b>.
           </li>
         </ol>
         <div className="row">
@@ -204,10 +190,7 @@ export default function ImportAvatar() {
             {opened ? 'Open Avaturn again' : 'Open Avaturn'}
           </button>
         </div>
-        <p className="muted small">
-          Your selfies are processed by Avaturn on their servers, under their terms. Wearlens only receives the file you
-          pick below, and keeps it on this server until you delete it.
-        </p>
+        <p className="muted small">Avaturn handles your selfies; Wearlens only gets the files you upload.</p>
       </div>
 
       <div className="stack tight">
@@ -226,19 +209,17 @@ export default function ImportAvatar() {
         />
         <div className="row">
           <button className={opened ? '' : 'ghost'} disabled={!ready || busy} onClick={() => picker.current?.click()}>
-            {busy ? 'Uploading…' : 'Pick the two downloaded files'}
+            {busy ? 'Uploading…' : 'Upload the two files'}
           </button>
           <button className="ghost" onClick={() => navigate('/avatar')}>
             Cancel
           </button>
         </div>
         <p className="muted small">
-          They’re the two newest .glb files in your Downloads: select both at once{' '}
-          <span className="desktop-only">(or drop them on this card)</span>, in any order. You’ll see your avatar
-          before it’s saved.
+          Select both at once<span className="desktop-only">, or drop them here</span>.
         </p>
       </div>
-      {!ready && <p className="muted small">Choose your body type and tick the box to start.</p>}
+      {!ready && <p className="muted small">Pick a body type and tick the box to start.</p>}
       {error && <p className="err">{error}</p>}
     </section>
   )
