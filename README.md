@@ -105,7 +105,8 @@ keeps it as `data/avatars/<user>/<id>/avaturn.glb`.
 "Create my avatar" opens Avaturn in a new tab (with instructions to dress the avatar in a grey hoodie,
 blue jeans and white sneakers, the default outfit); back in FitVerse the user picks the GLB Avaturn
 downloaded (a web page can't read the Downloads folder by itself, so this one tap stays), it uploads
-at once, and the user confirms "Is this you?".
+at once, and about a minute later it is the user's avatar (no confirmation step; "Edit avatar" on the
+Avatar page uploads a new one).
 
 The avatar FitVerse shows **is the Avaturn model** (`ml/blender/avaturn_avatar.py`, about a minute):
 its arms lowered from Avaturn's T-pose (80° by default, `arm_angle_deg`, the shoulders following a

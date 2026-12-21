@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import AvatarViewer, { type Focus } from '../components/AvatarViewer'
 import { api, ApiError, type Avatar } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -12,6 +12,7 @@ export default function AvatarPage() {
   const [error, setError] = useState<string | null>(null)
   const [focus, setFocus] = useState<Focus>('body')
   const [others, setOthers] = useState<Avatar[]>([])
+  const [latest, setLatest] = useState<Avatar | null>(null) // the newest upload, while it's built or if it failed
   const [tick, setTick] = useState(0)
 
   useEffect(() => {
@@ -23,10 +24,21 @@ export default function AvatarPage() {
       .finally(() => setLoading(false))
     // Earlier avatars that can be switched back to (built here or imported from Avaturn).
     api<Avatar[]>('/avatars').then(
-      (list) => setOthers(list.filter((a) => !a.is_active && a.model_url && (a.status === 'approved' || a.status === 'review'))),
+      (list) => {
+        setOthers(list.filter((a) => !a.is_active && a.model_url && (a.status === 'approved' || a.status === 'review')))
+        const newest = [...list].sort((a, b) => b.id - a.id)[0]
+        setLatest(newest && (newest.status === 'processing' || newest.status === 'failed') ? newest : null)
+      },
       () => {},
     )
   }, [tick])
+
+  // An upload becomes the avatar by itself once it's built (about a minute): check until then.
+  useEffect(() => {
+    if (latest?.status !== 'processing') return
+    const timer = window.setTimeout(() => setTick((t) => t + 1), 3000)
+    return () => window.clearTimeout(timer)
+  }, [latest])
 
   async function use(a: Avatar) {
     try {
@@ -66,8 +78,19 @@ export default function AvatarPage() {
       <section className="card stack">
         <div className="row">
           <h2>Your avatar</h2>
-          <span className="badge">{avatar ? 'Saved' : loading ? '…' : 'Not created'}</span>
+          <span className="badge">{avatar ? 'Saved' : loading ? '…' : latest?.status === 'processing' ? 'Preparing' : 'Not created'}</span>
         </div>
+        {latest?.status === 'processing' && (
+          <div className="row">
+            <div className="spinner" aria-hidden />
+            <p className="muted">Preparing your {avatar ? 'new ' : ''}avatar from Avaturn. About a minute.</p>
+          </div>
+        )}
+        {latest?.status === 'failed' && (
+          <p className="err">
+            Your last upload didn’t work: {latest.error} <Link to="/avatar/import">Try again</Link>
+          </p>
+        )}
         {loading ? (
           <p className="muted">Loading…</p>
         ) : avatar ? (
@@ -85,24 +108,21 @@ export default function AvatarPage() {
             <div className="row">
               <button onClick={() => navigate('/capture')}>Try on a garment</button>
               <button className="ghost" onClick={() => navigate('/avatar/import')}>
-                Update avatar
+                Edit avatar
               </button>
               <button className="ghost" onClick={remove}>
                 Delete
               </button>
             </div>
           </>
-        ) : (
+        ) : latest?.status === 'processing' ? null : (
           <>
             <p className="muted">
-              Hi {user?.name || 'there'}. Create your 3D avatar once on Avaturn from a few selfies, then bring it
-              here. After you approve it, it loads here on every visit and garments you photograph are tried on it.
+              Hi {user?.name || 'there'}. Make your 3D avatar once on Avaturn from a few selfies; garments you photograph
+              are then tried on it.
             </p>
             <div className="row">
               <button onClick={() => navigate('/avatar/import')}>Create my avatar</button>
-              <button className="ghost" onClick={() => navigate('/system')}>
-                Run system check
-              </button>
             </div>
           </>
         )}

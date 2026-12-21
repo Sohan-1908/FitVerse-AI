@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 // The top bar's page icons: drawn here as line icons (24×24, stroked in the text colour), no
 // icon library.
-export type NavIconName = 'avatar' | 'capture' | 'try-on' | 'looks' | 'system'
+export type NavIconName = 'avatar' | 'capture' | 'try-on' | 'looks'
 
 const PATHS: Record<NavIconName, ReactNode> = {
   // a figure: head and shoulders
@@ -30,8 +30,6 @@ const PATHS: Record<NavIconName, ReactNode> = {
       <path d="M12 9.5 3.2 15.8c-.9.6-.4 2 .6 2h16.4c1 0 1.5-1.4.6-2L12 9.5z" />
     </>
   ),
-  // a pulse: the system check
-  system: <path d="M2.5 12.5h4l2.5-6.5 5 13 2.5-6.5h5" />,
 }
 
 export default function NavIcon({ name, size = 22 }: { name: NavIconName; size?: number }) {

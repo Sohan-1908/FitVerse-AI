@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 import struct
+from datetime import UTC, datetime
 
 import numpy as np
 from sqlmodel import Session, select
@@ -153,7 +154,8 @@ def _earlier_girths(session: Session, av) -> dict:
 
 def build_avatar(avatar_id: int) -> None:
     """Background job after an import: prepare the avatar FitVerse shows from the Avaturn file
-    (avaturn.glb in the avatar's folder) and put it up for the user's approval."""
+    (avaturn.glb in the avatar's folder) and, when it is ready, make it the user's avatar (the
+    upload itself was their choice; they can edit or delete it from the Avatar page)."""
     from ..config import get_settings
     from ..db import get_engine
     from ..models import Avatar
@@ -188,7 +190,12 @@ def build_avatar(avatar_id: int) -> None:
                 p["skin_tone"] = av.skin_tone = head["skin_hex"]
             av.shape_params = p
             av.glb_path = str(out.relative_to(data))
-            av.status, av.error = "review", None
+            for other in session.exec(select(Avatar).where(Avatar.user_id == av.user_id, Avatar.is_active == True,  # noqa: E712
+                                                           Avatar.id != av.id)).all():
+                other.is_active = False
+                session.add(other)
+            av.status, av.error = "approved", None
+            av.is_active, av.approved_at = True, datetime.now(UTC)
         except AvaturnError as e:
             av.status, av.error = "failed", str(e)
         except makehuman.MakeHumanError as e:
