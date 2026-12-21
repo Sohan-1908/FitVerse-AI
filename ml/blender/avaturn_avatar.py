@@ -6273,6 +6273,9 @@ def build(p, ma):
             report["neck_refit"] = match_ring(parts["head"], basemesh, plane, normal, neck["centre"], ease=0.04)
         for s in clothes:
             report[s + "_lifted"] = ma.lift_garment(clothes[s], basemesh)
+        for s in ("top", "dress"):
+            if s in clothes:
+                report[s + "_sleeve_ends_eased"] = ma.ease_sleeve_ends(clothes[s], basemesh)
         # Avaturn's pieces are low-poly: a flat face can bulge past a smooth new garment worn over it.
         for outer in ("top", "dress"):
             for inner in ("bottom", "shoes"):

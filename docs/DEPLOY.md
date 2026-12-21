@@ -79,8 +79,8 @@ reached the app directly. The bundled Caddy setup strips that header for the sam
   database is SQLite. Don't add uvicorn workers or replicas: jobs would run in parallel and run out
   of memory, and SQLite doesn't share across machines. Growing past one server needs a job queue
   with separate Blender workers and Postgres.
-- **The Avaturn import path hasn't been tested on Linux yet.** It's the app's main avatar flow and
-  needs a real Avaturn GLB to test. Do that before inviting users.
+- **The Avaturn import works on Linux** (tested end to end in a Codespace with a real Avaturn
+  export). The collar rebuilt round an Avaturn neck can still look uneven on some avatars.
 - **Garment colour is often taken from the background.** On mannequin photos it picked the
   mannequin's grey (striped shirt read as plain grey). Garment type is reliable (31/33 in testing).
 - **Licences.** Blender and MPFB are GPL-3.0. Running them on your own server is fine. If you
