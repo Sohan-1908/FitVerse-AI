@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import AvatarViewer, { type Focus } from '../components/AvatarViewer'
 import { api, type Avatar } from '../lib/api'
 
 const AVATURN = 'https://avaturn.me/'
 
 // Every avatar is made on avaturn.me: this page opens Avaturn in a new tab, and when the user comes
-// back with the GLB file Avaturn downloaded, one tap picks it and it is uploaded straight away (a web
-// page can't read the Downloads folder by itself). FitVerse doesn't talk to Avaturn; the file is
-// stored with the user's other avatar data, and the avatar is theirs once they confirm it.
+// back with the GLB files Avaturn downloaded, one tap picks them and they are uploaded straight away
+// (a web page can't read the Downloads folder by itself). FitVerse doesn't talk to Avaturn; the files
+// are stored with the user's other avatar data, and once built it becomes their avatar by itself.
 export default function ImportAvatar() {
   const navigate = useNavigate()
   const picker = useRef<HTMLInputElement>(null)
@@ -19,7 +18,6 @@ export default function ImportAvatar() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [avatar, setAvatar] = useState<Avatar | null>(null)
-  const [focus, setFocus] = useState<Focus>('body')
 
   // The avatar is prepared from the file in the background (about a minute): ask until it's done.
   useEffect(() => {
@@ -30,6 +28,11 @@ export default function ImportAvatar() {
     )
     return () => window.clearTimeout(timer)
   }, [avatar])
+
+  // Built: it's the user's avatar now (they can edit or delete it there).
+  useEffect(() => {
+    if (avatar && avatar.status !== 'processing' && avatar.status !== 'failed') navigate('/avatar')
+  }, [avatar, navigate])
 
   // One file (the avatar), or two: the avatar and the same avatar exported without clothes, which
   // gives garments a truer fit. The server tells them apart.
@@ -55,23 +58,6 @@ export default function ImportAvatar() {
     }
   }
 
-  async function approve() {
-    if (!avatar) return
-    setBusy(true)
-    try {
-      await api(`/avatars/${avatar.id}/approve`, { method: 'POST' })
-      navigate('/avatar')
-    } catch (e) {
-      setError((e as Error).message)
-      setBusy(false)
-    }
-  }
-
-  async function discard() {
-    if (avatar) await api(`/avatars/${avatar.id}`, { method: 'DELETE' }).catch(() => {})
-    setAvatar(null)
-  }
-
   function openAvaturn() {
     window.open(AVATURN, '_blank', 'noopener')
     setOpened(true)
@@ -84,8 +70,7 @@ export default function ImportAvatar() {
         <div className="row">
           <div className="spinner" aria-hidden />
           <p className="muted">
-            Getting your Avaturn avatar ready for Wearlens: standing it in a relaxed pose and preparing it for
-            try-ons. About a minute.
+            Getting your avatar ready for try-ons. About a minute; you can leave this page, it carries on.
           </p>
         </div>
       </section>
@@ -101,41 +86,6 @@ export default function ImportAvatar() {
           <button onClick={() => setAvatar(null)}>Try again</button>
         </div>
       </section>
-    )
-  }
-
-  if (avatar) {
-    return (
-      <div className="avatar-layout">
-        <div className="viewer">
-          <AvatarViewer url={avatar.model_url} focus={focus} subject="your Avaturn avatar" />
-          <div className="viewer-toggle">
-            <button className={focus === 'body' ? '' : 'ghost'} onClick={() => setFocus('body')}>
-              Full body
-            </button>
-            <button className={focus === 'face' ? '' : 'ghost'} onClick={() => setFocus('face')}>
-              Face
-            </button>
-          </div>
-        </div>
-        <section className="card stack">
-          <h2>Is this you?</h2>
-          <p className="muted">
-            Your avatar from Avaturn{avatar.height_cm ? `, ${Math.round(avatar.height_cm)} cm tall` : ''}. Garments you
-            photograph replace its clothes piece by piece: a top its top, trousers its trousers. Turn it around and
-            zoom in; if it looks right, make it your avatar.
-          </p>
-          <div className="row">
-            <button disabled={busy} onClick={approve}>
-              Use this avatar
-            </button>
-            <button className="ghost" disabled={busy} onClick={discard}>
-              Choose another file
-            </button>
-          </div>
-          {error && <p className="err">{error}</p>}
-        </section>
-      </div>
     )
   }
 

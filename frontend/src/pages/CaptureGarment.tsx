@@ -50,12 +50,25 @@ export default function CaptureGarment() {
   const [shot, setShot] = useState<Shot | null>(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [preparing, setPreparing] = useState(false) // an upload is still being built into the avatar
+  const [tick, setTick] = useState(0)
 
   useEffect(() => {
     api<Avatar>('/avatars/active')
       .then(setAvatar)
       .catch(() => setAvatar(null))
-  }, [])
+    api<Avatar[]>('/avatars').then(
+      (list) => setPreparing(list.some((a) => a.status === 'processing')),
+      () => setPreparing(false),
+    )
+  }, [tick])
+
+  // Waiting for the avatar: check again until it's ready, then the camera starts.
+  useEffect(() => {
+    if (!preparing) return
+    const timer = window.setTimeout(() => setTick((t) => t + 1), 3000)
+    return () => window.clearTimeout(timer)
+  }, [preparing])
 
   const ready = Boolean(avatar && avatar.status === 'approved')
   useEffect(() => {
@@ -137,14 +150,22 @@ export default function CaptureGarment() {
   }
 
   if (avatar === undefined) return <div className="center muted">Loading…</div>
+  if (!ready && preparing) {
+    return (
+      <section className="card stack narrow">
+        <h2>Photograph a garment</h2>
+        <div className="row">
+          <div className="spinner" aria-hidden />
+          <p className="muted">Your avatar is almost ready. The camera opens here in about a minute.</p>
+        </div>
+      </section>
+    )
+  }
   if (!ready) {
     return (
       <section className="card stack narrow">
-        <h2>Try on a garment</h2>
-        <p className="muted">
-          First create your avatar (made on Avaturn from a few selfies). Then photograph any garment in the store and see it on
-          your avatar.
-        </p>
+        <h2>Photograph a garment</h2>
+        <p className="muted">Garments are tried on your avatar, so you need one first.</p>
         <div className="row">
           <Link className="btn" to="/avatar/import">
             Create my avatar

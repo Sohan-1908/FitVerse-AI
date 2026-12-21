@@ -7,7 +7,6 @@ import LoginPage from './pages/LoginPage'
 // Heavy pages load on demand, so phones don't download three.js and MediaPipe just to log in.
 const AvatarPage = lazy(() => import('./pages/AvatarPage'))
 const ImportAvatar = lazy(() => import('./pages/ImportAvatar'))
-const SystemCheck = lazy(() => import('./pages/SystemCheck'))
 const CaptureGarment = lazy(() => import('./pages/CaptureGarment'))
 const TryOnPage = lazy(() => import('./pages/TryOnPage'))
 const LooksPage = lazy(() => import('./pages/LooksPage'))
@@ -31,7 +30,7 @@ function Shell() {
         </span>
         {/* icons, each named in a tooltip on hover or focus (and to screen readers) */}
         <nav className="nav-desktop">
-          {[...NAV, { to: '/system', label: 'System', icon: 'system' as const }].map((n) => (
+          {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} aria-label={n.label} data-label={n.label}>
               <NavIcon name={n.icon} />
             </NavLink>
@@ -90,7 +89,6 @@ export default function App() {
         <Route path="/stylist" element={<Navigate to="/try-on" replace />} /> {/* (the looks are on the try-on) */}
         <Route path="/looks" element={<LooksPage />} />
         <Route path="/account" element={<AccountPage />} />
-        <Route path="/system" element={<SystemCheck />} />
         <Route path="*" element={<Navigate to="/avatar" replace />} />
       </Route>
     </Routes>

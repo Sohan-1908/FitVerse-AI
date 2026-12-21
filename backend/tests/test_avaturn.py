@@ -76,22 +76,25 @@ def blender(monkeypatch):
     return builds
 
 
-def test_import_prepares_the_avaturn_model_for_approval(logged_in, blender):
+def test_import_makes_the_avaturn_model_the_users_avatar(logged_in, blender):
     assert upload(logged_in, glb(), consent=False).status_code == 422
     assert upload(logged_in, b"nope").status_code == 422
     r = upload(logged_in, glb(1.82), body="female")
     assert r.status_code == 202 and r.json()["status"] == "processing"
     a = logged_in.get(f"/api/avatars/{r.json()['id']}").json()
-    assert a["status"] == "review" and a["source"] == "avaturn" and a["height_cm"] == 182.0
-    assert a["body_type"] == "female" and not a["is_active"] and a["skin_tone"] == "#8e5b41"
+    assert a["status"] == "approved" and a["source"] == "avaturn" and a["height_cm"] == 182.0
+    assert a["body_type"] == "female" and a["is_active"] and a["skin_tone"] == "#8e5b41"
     kw = blender[-1]
     assert kw["avaturn_glb"].name == "avaturn.glb" and kw["avaturn_glb"].read_bytes() == glb(1.82)
     assert not kw.get("garments")  # the avatar as exported: dressed in its own clothes
     assert a["outfit_colours"] == {"top": "#8b8b8c", "bottom": "#2f5473"}
     assert kw["height_cm"] == 182.0 and kw["gender"] == "female" and kw["girths_cm"] == {}
     assert logged_in.get(a["model_url"]).content == b"glTF-built"  # the built avatar, not the raw file
-    assert logged_in.post(f"/api/avatars/{a['id']}/approve").json()["is_active"]
-    assert logged_in.get("/api/avatars/active").json()["id"] == a["id"]
+    assert logged_in.get("/api/avatars/active").json()["id"] == a["id"]  # no approval step needed
+    # A new upload takes over as the avatar; the earlier one is kept and can be switched back to.
+    b = logged_in.get(f"/api/avatars/{upload(logged_in, glb(1.75)).json()['id']}").json()
+    assert b["is_active"] and logged_in.get("/api/avatars/active").json()["id"] == b["id"]
+    assert not logged_in.get(f"/api/avatars/{a['id']}").json()["is_active"]
     assert logged_in.delete(f"/api/avatars/{a['id']}").status_code == 204
 
 
