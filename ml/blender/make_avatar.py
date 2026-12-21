@@ -427,6 +427,123 @@ def plain_shade(ao, solid):
     return smooth_within(a, solid, sigma=max(1.0, ao.shape[0] / 512))
 
 
+def _grow(m, r):
+    out = m.copy()
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            out |= np.roll(m, (dy, dx), (0, 1))
+    return out
+
+
+def _shrink(m, r):
+    return ~_grow(~m, r)
+
+
+def _blobs(mask):
+    """The connected parts (8 neighbours) of a boolean image, each as its runs [(row, start, end)]."""
+    parent = []
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    runs, prev = [], []
+    for y in range(mask.shape[0]):
+        d = np.diff(np.concatenate(([0], mask[y].astype(np.int8), [0])))
+        cur = []
+        for a, b in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)):
+            k = len(parent)
+            parent.append(k)
+            for pa, pb, pk in prev:
+                if pa <= b and pb >= a:  # (touching, corners too)
+                    ra, rb = find(k), find(pk)
+                    if ra != rb:
+                        parent[ra] = rb
+            cur.append((a, b, k))
+            runs.append((y, a, b, k))
+        prev = cur
+    parts = {}
+    for y, a, b, k in runs:
+        parts.setdefault(find(k), []).append((y, a, b))
+    return list(parts.values())
+
+
+def button_spots(px):
+    """The buttons printed on a garment's texture: light round spots wider than the print's lines,
+    with darker cloth all round them, away from a piece's edge, and in rows (a lone spot is where two
+    stripes meet). Flattening a striped shirt for a plain photo wiped its buttons off with the print.
+    Returns a weight 0..1 per texel (soft at the edges)."""
+    size = px.shape[0]
+    lum = px[..., :3] @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    solid = px[..., :3].max(-1) > EMPTY_BELOW
+    light = (lum > 0.35) & solid
+    lo, hi = max(3, size // 205), max(6, size // 64)  # (a button 5 to 16 texels across at 1024)
+    cands = []
+    for p in _blobs(_grow(_shrink(light, 1), 1) & light):  # (the stripes' thin lines go)
+        ys = [r[0] for r in p]
+        y0, x0, x1 = min(ys), min(r[1] for r in p), max(r[2] for r in p)
+        h, w = max(ys) - y0 + 1, x1 - x0
+        area = sum(b - a for _, a, b in p)
+        if not (lo <= h <= hi and lo <= w <= hi and min(h, w) / max(h, w) > 0.5 and area >= 0.55 * h * w):
+            continue
+        if y0 < 4 or x0 < 4 or y0 + h + 4 > size or x1 + 4 > px.shape[1]:
+            continue
+        blob = np.zeros((h + 8, w + 8), bool)
+        for y, a, b in p:
+            blob[y - y0 + 4, a - x0 + 4:b - x0 + 4] = True
+        sl = (slice(y0 - 4, y0 + h + 4), slice(x0 - 4, x0 + w + 4))
+        ring = _grow(blob, 3) & ~_grow(blob, 1)
+        if not solid[sl][ring].all():  # (a piece's bright edge)
+            continue
+        if (lum[sl][ring] < lum[sl][blob].mean() - 0.15).mean() < 0.75:  # (a stripe runs on from it)
+            continue
+        # A button is drawn in its own colour; where two stripes cross, the spot has their tint
+        # (compared without brightness: a crossing is lighter than either stripe).
+        yy, xx = np.nonzero(blob)
+        cy, cx = y0 - 4 + int(yy.mean()), x0 - 4 + int(xx.mean())
+        k = max(8, size // 70)
+        win = (slice(max(cy - k, 0), cy + k + 1), slice(max(cx - k, 0), cx + k + 1))
+        lines = light[win].copy()
+        lines[max(y0 - 5, 0) - win[0].start:y0 + h + 5 - win[0].start,
+              max(x0 - 5, 0) - win[1].start:x1 + 5 - win[1].start] = False
+        if lines.sum() >= 8:
+            own = px[sl][..., :3][blob].mean(0)
+            theirs = px[win][..., :3][lines].mean(0)
+            if float(np.abs((own - own.mean()) - (theirs - theirs.mean())).sum()) < 0.05:
+                continue
+        cands.append((x0 - 4 + float(xx.mean()), y0 - 4 + float(yy.mean()), min(h, w) / 2))
+    out = np.zeros(lum.shape, np.float32)
+    rows, cols = np.ogrid[:lum.shape[0], :lum.shape[1]]
+    for i, (cx, cy, r) in enumerate(cands):
+        if any(j != i and math.hypot(cx - dx, cy - dy) < 0.09 * size for j, (dx, dy, _) in enumerate(cands)):
+            # (a round disc, its edge soft: the spot can carry a scrap of the stripe beside it)
+            y0, x0 = int(cy - r - 2), int(cx - r - 2)
+            sl = (slice(max(y0, 0), int(cy + r + 3)), slice(max(x0, 0), int(cx + r + 3)))
+            d = np.hypot(rows[sl[0]] - cy, cols[:, sl[1]] - cx)
+            out[sl] = np.maximum(out[sl], np.clip(r + 0.5 - d, 0, 1))
+    return out
+
+
+def with_buttons(dyed, orig, colour_hex):
+    """The original texture's buttons (button_spots) on a plain-dyed garment: a shade of the dye,
+    a little lighter on dark cloth and darker on light, with the button's own rim and holes."""
+    spots = button_spots(orig)
+    if not spots.any():
+        return dyed, 0
+    target = hex_rgb(colour_hex).astype(np.float32)
+    dark = float(target @ np.array([0.2126, 0.7152, 0.0722])) < 0.5
+    tone = target * 0.7 + (0.3 if dark else 0.0)
+    lum = orig[..., :3] @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    on = spots > 0.99
+    relief = np.clip(lum / max(float(lum[on].mean()), 1e-3), 0.7, 1.2) if on.any() else np.ones_like(lum)
+    button = np.clip(tone[None, None, :] * relief[..., None], 0, 1)
+    w = spots[..., None]
+    dyed[..., :3] = dyed[..., :3] * (1 - w) + button * w
+    return dyed, len(_blobs(on))
+
+
 def garment_texture_recoloured(px, colour_hex, flatten=False, texels=None, within=None, shade=None):
     """Dye a garment texture: the target colour times the texture's own light and shade (folds,
     stitching, knit), so it keeps its detail but not its original colour.
@@ -515,12 +632,16 @@ def garment_material(obj, name, mhclo, colour_hex=None, flatten=False):
         colour = tuple(float(c) for c in hex_rgb(colour_hex))
     base = nrm = None
     cutout = False
+    buttons = 0
     if "diffuseTexture" in t:
         px = load_pixels(t["diffuseTexture"], 1024)
         cutout = bool((px[..., 3] < 0.5).mean() > 0.01)
         if colour_hex:
             ao = load_pixels(t["aomapTexture"], px.shape[0]) if flatten and "aomapTexture" in t else None
+            orig = px.copy() if flatten else None
             px = garment_texture_recoloured(px, colour_hex, flatten, uv_texels(obj, px.shape), shade=ao)
+            if flatten:
+                px, buttons = with_buttons(px, orig, colour_hex)
         base = make_image(name, px)
     if "normalmapTexture" in t:
         nrm = make_image(name + "_n", flat_outside_islands(load_pixels(t["normalmapTexture"], 1024)))
@@ -537,7 +658,8 @@ def garment_material(obj, name, mhclo, colour_hex=None, flatten=False):
         nt.links.new(cmp.outputs[0], bsdf.inputs["Alpha"])
         mat.surface_render_method = "DITHERED"
     return {"texture": os.path.basename(t.get("diffuseTexture", "")) or None,
-            "normal_map": "normalmapTexture" in t, "cutout": cutout, "dyed": colour_hex, "flattened": flatten}
+            "normal_map": "normalmapTexture" in t, "cutout": cutout, "dyed": colour_hex, "flattened": flatten,
+            "buttons_kept": buttons}
 
 
 def tuck_body(body, garment, gap=0.004, reach=0.025, above=None, below=None):
@@ -700,6 +822,67 @@ def settle_layers(order, parts, body):
             if inner != "shoes" and outer in ("top", "dress"):
                 report[inner + "_hidden_under_" + outer] = hide_covered(parts[inner], parts[outer])
     return report
+
+
+def ease_sleeve_ends(garment, body, ease=0.007, zone=0.05, reach=0.03):
+    """A sleeve's end stands off the wrist by `ease`, as a cuff does. Lying 3 mm on it, the coarse
+    sleeve and the coarse skin crossed between their vertices and the wrist showed through the cuff
+    in pale flecks; lift_garment passed these by, the wrist flaring into the hand at an angle to them.
+    Measured from the nearest skin whatever its direction. The sleeve's end: its open edge out at the
+    side (a shirt's cuff is turned back, its open edge inside it, 8 cm up from where it ends) and all
+    of the sleeve past that, tapering to nothing `zone` up the arm. Returns how many vertices moved."""
+    from mathutils.bvhtree import BVHTree
+    from mathutils.kdtree import KDTree
+
+    uses = {}
+    for poly in garment.data.polygons:
+        for key in poly.edge_keys:
+            uses[key] = uses.get(key, 0) + 1
+    co = [v.co for v in garment.data.vertices]
+    if not co:
+        return 0
+    rim = [i for i in {i for key, n in uses.items() if n == 1 for i in key}]
+    reach_x = max(abs(c.x) for c in co)
+    if reach_x < 0.2:  # (no sleeves out at the sides)
+        return 0
+    sides = {}
+    for i in rim:  # (the neck, the placket and the hem are nearer the middle)
+        if abs(co[i].x) > max(0.6 * reach_x, 0.22):
+            sides.setdefault(co[i].x > 0, []).append(i)
+    if not sides:
+        return 0
+    kd = KDTree(sum(len(v) for v in sides.values()))
+    for ids in sides.values():
+        for i in ids:
+            kd.insert(co[i], i)
+    kd.balance()
+    edge_x = {side: float(np.median([abs(co[i].x) for i in ids])) for side, ids in sides.items()}
+    tree = BVHTree.FromPolygons([v.co.copy() for v in body.data.vertices],
+                                [tuple(q.vertices) for q in body.data.polygons])
+    moved = 0
+    for v in garment.data.vertices:
+        side = v.co.x > 0
+        if side not in edge_x:
+            continue
+        if abs(v.co.x) >= edge_x[side]:
+            want = ease
+        else:
+            _, _, to_end = kd.find(v.co)
+            if to_end > zone:
+                continue
+            want = ease * (1.0 - to_end / zone) + 0.003 * (to_end / zone)
+        hit, nrm, _, dist = tree.find_nearest(v.co, reach)
+        if hit is None:
+            continue
+        off = v.co - hit
+        if off.dot(nrm) < 0 or off.length < 1e-6:  # (inside the skin: out along its surface's normal)
+            v.co = hit + nrm * want
+            moved += 1
+        elif off.length < want:
+            v.co = hit + off.normalized() * want
+            moved += 1
+    garment.data.update()
+    return moved
 
 
 def lift_garment(garment, body, gap=0.003, reach=0.02, edge_gap=0.008, edge_zone=0.03):
@@ -1232,6 +1415,9 @@ def build(p):
         log("drape", draped)
     if len(order) > 1:  # (last: what the cloth settled onto goes back beneath it)
         layering.update(settle_layers(order, parts, basemesh))
+    for s in ("top", "dress"):
+        if s in order:
+            layering[s + "_sleeve_ends_eased"] = ease_sleeve_ends(parts[s], basemesh)
     if layering:
         fit["layering"] = layering
         log("layering", layering)
