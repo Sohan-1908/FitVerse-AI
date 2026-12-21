@@ -356,29 +356,6 @@ label {
 .small {
   font-size: 0.82rem;
 }
-.steps {
-  display: flex;
-  gap: 0.35rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  flex-wrap: wrap;
-}
-.steps li {
-  font-size: 0.78rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--muted);
-}
-.steps li.done {
-  color: var(--ok);
-  border-color: color-mix(in srgb, var(--ok) 40%, transparent);
-}
-.steps li.current {
-  color: var(--text);
-  border-color: var(--accent);
-}
 .how-to {
   margin: 0;
   padding-left: 1.2rem;
@@ -494,15 +471,6 @@ label {
 .hint-ok {
   color: var(--ok);
 }
-.countdown {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 5rem;
-  font-weight: 800;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-}
 .camera-msg {
   position: absolute;
   inset: 0;
@@ -510,33 +478,6 @@ label {
   place-items: center;
   padding: 1rem;
   text-align: center;
-}
-.thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-}
-.thumb-cell {
-  display: grid;
-  gap: 0.35rem;
-  justify-items: center;
-}
-.thumb {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 10px;
-  background: var(--panel-2);
-}
-.thumb.empty {
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.small-btn {
-  padding: 0.35rem 0.7rem;
-  font-size: 0.82rem;
 }
 .spinner {
   width: 36px;
@@ -569,12 +510,6 @@ label {
   background: rgba(16, 19, 26, 0.72);
   color: #e8ebf2;
   border-color: transparent;
-}
-.measure {
-  border-collapse: collapse;
-}
-.measure td {
-  padding: 0.25rem 1rem 0.25rem 0;
 }
 .swatch {
   display: inline-block;
@@ -628,13 +563,6 @@ label {
 .field > span:first-child {
   font-size: 0.9rem;
   color: var(--muted);
-}
-.seg {
-  display: flex;
-  gap: 0.5rem;
-}
-.seg button {
-  flex: 1;
 }
 
 /* ---- 3D viewer overlays ---- */

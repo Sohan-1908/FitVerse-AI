@@ -80,7 +80,7 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route element={<RequireAuth />}>
         <Route path="/avatar" element={<AvatarPage />} />
-        {/* Avatars are made on Avaturn; the old photo capture (pages/CreateAvatar) is no longer offered. */}
+        {/* Avatars are made on Avaturn (the old photo capture is gone; its old address leads there). */}
         <Route path="/avatar/create" element={<Navigate to="/avatar/import" replace />} />
         <Route path="/avatar/import" element={<ImportAvatar />} />
         <Route path="/capture" element={<CaptureGarment />} />
